@@ -1,0 +1,973 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CC Miami · Cuéntamelo Cantando Florida</title>
+<meta name="description" content="Cuéntamelo Cantando llega a Miami. El concurso para cantautores de Florida.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;family=Jost:wght@500;600;700&amp;family=Playfair+Display:ital,wght@1,500;1,600;1,700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#050506}
+a{color:#448F8A}a:hover{color:#5AA9A3}
+.navlink:hover{background:rgba(255,255,255,0.1)}
+.btn-mint:hover{background:#5AA9A3}
+.btn-deep:hover{background:#448F8A!important}
+.btn-outline:hover{background:rgba(68,143,138,0.1)}
+.flink{color:#A1A1AA;text-decoration:none}.flink:hover{color:#F4F4F5}
+.lift{transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.lift:hover{transform:translateY(-2px);border-color:rgba(255,255,255,0.16)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,0.12),0 18px 44px -16px rgba(255,255,255,0.24)!important}
+.plus:hover{background:rgba(68,143,138,0.16)}
+.vermas:hover{background:rgba(68,143,138,0.12)!important}
+.t20 img{transition:transform .6s ease}.t20:hover img{transform:scale(1.03)}
+.btn-pulz:hover{background:#E74885!important}
+.pulzcard:hover{border-color:rgba(238,130,167,0.5)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,0.1),0 18px 44px -16px rgba(224,16,106,0.35)!important}
+.pcard{transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;cursor:default}
+.pcard img{transition:transform .5s ease,filter .3s ease;filter:grayscale(0.15)}
+.pcard .bio{max-height:0;opacity:0;overflow:hidden;transition:max-height .35s ease,opacity .25s ease,margin .25s ease}
+.pcard:hover,.pcard:focus-within,.pcard:focus{transform:translateY(-3px);border-color:rgba(255,189,89,0.35)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,0.12),0 22px 50px -18px rgba(255,255,255,0.22)!important}
+.pcard:hover img,.pcard:focus img{transform:scale(1.04);filter:grayscale(0)}
+.pcard:hover .bio,.pcard:focus .bio,.pcard:focus-within .bio{max-height:240px;opacity:1;margin-top:8px}
+@media (hover:none){.pcard .bio{max-height:none;opacity:1;margin-top:8px}}
+.pcard.team img{filter:grayscale(1) contrast(1.05)}
+.pcard.team:hover img,.pcard.team:focus img,.pcard.team:focus-within img{filter:grayscale(0) contrast(1)}
+@media (hover:none){.pcard.team img{filter:grayscale(0)}}
+.topbar{pointer-events:none}
+.topbar > *{pointer-events:auto}
+details summary{list-style:none;cursor:pointer}
+details summary::-webkit-details-marker{display:none}
+details[open] .chev{transform:rotate(45deg)}
+input::placeholder{color:#71717A}
+input:focus{outline:2px solid #448F8A;outline-offset:2px}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #448F8A;outline-offset:3px}
+</style>
+<style>html{scroll-behavior:smooth}</style>
+</head>
+<body>
+<!-- CC Miami landing page. Todo el contenido ES / EN está en el bloque "dict()" del script al final. -->
+<div id="app"></div>
+<template id="cc-template">
+<div style="position: relative; min-height: 100vh; background: #050506; color: #F4F4F5; font-family: Figtree, system-ui, sans-serif; font-size: 16px; line-height: 1.5; overflow: hidden">
+
+<div aria-hidden="true" style="position: absolute; top: -160px; left: -120px; width: 620px; height: 620px; border-radius: 50%; background: #FF9F1B; opacity: 0.08; filter: blur(140px)"></div>
+<div aria-hidden="true" style="position: absolute; top: 80px; right: -160px; width: 560px; height: 560px; border-radius: 50%; background: #7C5CFF; opacity: 0.10; filter: blur(150px)"></div>
+<div aria-hidden="true" style="position: absolute; top: 2600px; left: -200px; width: 600px; height: 600px; border-radius: 50%; background: #FFBD59; opacity: 0.05; filter: blur(160px)"></div>
+<div aria-hidden="true" style="position: absolute; top: 4800px; right: -180px; width: 560px; height: 560px; border-radius: 50%; background: #7C5CFF; opacity: 0.06; filter: blur(160px)"></div>
+
+<div style="position: relative">
+
+<!-- 1 HERO (patrón web CC: foto grupal B/N + título dorado) -->
+<section id="top" style="position: relative; min-height: 960px; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; background: #050506">
+<img src="assets/hero-3.jpg" alt="{{t.heroAlt}}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 78% 30%">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(5,5,6,0.55) 0%, rgba(5,5,6,0.15) 45%, rgba(5,5,6,0) 70%), linear-gradient(180deg, rgba(5,5,6,0.35) 0%, rgba(5,5,6,0) 22%, rgba(5,5,6,0.15) 50%, rgba(5,5,6,0.75) 78%, #050506 100%)"></div>
+
+<header class="topbar" style="position: fixed; top: 0; left: 0; right: 0; z-index: 30; padding: 14px clamp(16px, 5vw, 72px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<div style="position: relative; display: flex; align-items: center; gap: 16px">
+<a href="#top" aria-label="Cuéntamelo Cantando Miami" style="display: block; width: 84px; height: 84px; flex-shrink: 0; filter: drop-shadow(0 8px 20px rgba(0,0,0,0.45))">
+<img src="assets/logo-cc.png" alt="Cuéntamelo Cantando" style="width: 100%; height: 100%; display: block">
+</a>
+<button type="button" onClick="{{toggleMenu}}" aria-expanded="{{menuOpen}}" aria-controls="cc-menu" aria-label="{{t.menuLabel}}" style="width: 52px; height: 52px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; color: #F4F4F5; background: rgba(28,28,33,0.78); backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.14)">
+<sc-if value="{{menuClosed}}" hint-placeholder-val="{{ true }}"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#F4F4F5" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></sc-if>
+<sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#F4F4F5" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></sc-if>
+</button>
+<sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}">
+<nav id="cc-menu" aria-label="{{t.menuLabel}}" style="position: absolute; top: calc(100% + 12px); left: 0; width: min(320px, calc(100vw - 32px)); padding: 10px; border-radius: 24px; display: flex; flex-direction: column; gap: 2px; background: rgba(20,20,24,0.88); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.12); box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 30px 70px -20px rgba(0,0,0,0.7), 0 0 40px rgba(255,255,255,0.04)">
+<a class="navlink" href="#ganadores" onClick="{{closeMenu}}" style="padding: 14px 18px; color: #F4F4F5; text-decoration: none; font-weight: 600; font-size: 18px; border-radius: 14px; display: block">{{t.nav1}}</a>
+<a class="navlink" href="#jurado" onClick="{{closeMenu}}" style="padding: 14px 18px; color: #F4F4F5; text-decoration: none; font-weight: 600; font-size: 18px; border-radius: 14px; display: block">{{t.nav2}}</a>
+<a class="navlink" href="#premios" onClick="{{closeMenu}}" style="padding: 14px 18px; color: #F4F4F5; text-decoration: none; font-weight: 600; font-size: 18px; border-radius: 14px; display: block">{{t.nav3}}</a>
+<a class="navlink" href="#como" onClick="{{closeMenu}}" style="padding: 14px 18px; color: #F4F4F5; text-decoration: none; font-weight: 600; font-size: 18px; border-radius: 14px; display: block">{{t.nav4}}</a>
+<a class="navlink" href="#auspiciadores" onClick="{{closeMenu}}" style="padding: 14px 18px; color: #F4F4F5; text-decoration: none; font-weight: 600; font-size: 18px; border-radius: 14px; display: block">{{t.nav6}}</a>
+<a class="navlink" href="#faq" onClick="{{closeMenu}}" style="padding: 14px 18px; color: #F4F4F5; text-decoration: none; font-weight: 600; font-size: 18px; border-radius: 14px; display: block">{{t.nav5}}</a>
+<div style="height: 1px; background: rgba(255,255,255,0.08); margin: 8px 6px"></div>
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 6px 8px 6px 18px">
+<span style="font-size: 14px; color: #A1A1AA">{{t.langLabel}}</span>
+<div role="group" aria-label="Idioma / Language" style="display: flex; padding: 3px; border-radius: 999px; background: rgba(0,0,0,0.35)">
+<button type="button" onClick="{{setEs}}" aria-pressed="{{isEs}}" style="{{esStyle}}">ES</button>
+<button type="button" onClick="{{setEn}}" aria-pressed="{{isEn}}" style="{{enStyle}}">EN</button>
+</div>
+</div>
+<a class="btn-deep" href="#lista" onClick="{{closeMenu}}" style="margin: 8px 6px 4px; background: #367D78; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 16px; min-height: 52px; border-radius: 999px; display: flex; align-items: center; justify-content: center">{{t.navCta}}</a>
+</nav>
+</sc-if>
+</div>
+<div style="display: flex; align-items: center; gap: 0; padding: 4px 6px; border-radius: 999px; background: rgba(28,28,33,0.78); backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.14)">
+<a href="https://www.instagram.com/cuentamelocantando/" target="_blank" rel="noopener" aria-label="Instagram" style="width: 40px; height: 40px; border-radius: 999px; display: flex; align-items: center; justify-content: center"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#F4F4F5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.8" fill="#F4F4F5"></circle></svg></a>
+<a href="https://www.youtube.com/@cuentamelocantando" target="_blank" rel="noopener" aria-label="YouTube" style="width: 40px; height: 40px; border-radius: 999px; display: flex; align-items: center; justify-content: center"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#F4F4F5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4"></rect><path d="M10 9.2v5.6l4.8-2.8z"></path></svg></a>
+<a href="https://www.tiktok.com/@cuentamelo.cantando" target="_blank" rel="noopener" aria-label="TikTok" style="width: 40px; height: 40px; border-radius: 999px; display: flex; align-items: center; justify-content: center"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#F4F4F5" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v12.5a3.5 3.5 0 1 1-3.5-3.5"></path><path d="M14 3c.4 2.6 2.3 4.5 5 4.8"></path></svg></a>
+</div>
+</header>
+
+<div style="position: relative; z-index: 2; width: 100%; max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: 0 clamp(20px, 6vw, 120px) 72px; display: flex; flex-direction: column; gap: 14px">
+<span aria-hidden="true" style="display: block; margin-left: -0.04em; margin-bottom: -0.12em; font-family: Jost, Figtree, sans-serif; font-weight: 700; font-size: clamp(5rem, 21vw, 20rem); line-height: 0.82; letter-spacing: 0.04em; color: rgba(255,189,89,0.05); -webkit-text-stroke: 1.5px rgba(255,189,89,0.22); white-space: nowrap; pointer-events: none; user-select: none">MIAMI</span>
+<h1 style="margin: 0; font-family: Jost, Figtree, sans-serif; font-weight: 600; font-size: clamp(3.4rem, 9vw, 8.4rem); line-height: 0.95; letter-spacing: -0.02em; color: #FFBD59; text-shadow: 0 4px 40px rgba(0,0,0,0.35)">Cuéntamelo cantando.</h1>
+<p style="margin: 0; font-family: Jost, Figtree, sans-serif; font-weight: 600; font-size: clamp(1.8rem, 3.6vw, 3.4rem); line-height: 1.05; color: #FFFFFF">{{t.heroSub}}</p>
+<p style="margin: 0; font-size: clamp(1.3rem, 2.2vw, 2.1rem); color: #F4F4F5">{{t.tagA}}<em style="font-style: italic; color: #FFBD59">{{t.tagEm}}</em></p>
+<span style="align-self: flex-start; margin-top: 10px; font-size: 14px; font-weight: 600; color: #F4F4F5; padding: 8px 14px; border-radius: 999px; display: inline-flex; align-items: center; gap: 8px; background: rgba(40,40,46,0.55); backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.14)"><span style="width: 8px; height: 8px; border-radius: 50%; background: #FF9F1B"></span>{{t.eyebrow}}</span>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px">
+<a class="btn-deep" href="#lista" style="background: #367D78; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 16px; padding: 0 28px; min-height: 54px; border-radius: 999px; display: inline-flex; align-items: center">{{t.navCta}}</a>
+</div>
+</div>
+</section>
+
+<!-- 4 JURADO + 5 MENTORES -->
+<section style="max-width: 1240px; margin: 0 auto; padding: 48px 24px; display: flex; flex-direction: column; gap: 24px">
+<div id="jurado" style="background: linear-gradient(180deg, #141417 0%, #0B0B0D 100%); border: 1px solid rgba(255,255,255,0.09); box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 0 0 1px rgba(0,0,0,0.8), 0 0 48px rgba(255,255,255,0.035), 0 40px 90px -40px rgba(255,255,255,0.14); border-radius: 30px; padding: 28px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h2 style="margin: 0; font-weight: 600; font-size: 34px; line-height: 1.1; letter-spacing: -0.02em; color: #F5EAD6">{{t.jurA}}<em style="font-family: 'Playfair Display', serif; font-style: italic; font-weight: 600; letter-spacing: -0.01em; color: #FFBD59">{{t.jurEm}}</em></h2>
+<span style="font-size: 15px; color: #A1A1AA">{{t.jurSub}}</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 16px; align-items: start">
+<sc-for list="{{jury}}" as="m" hint-placeholder-count="2">
+<div class="pcard" tabindex="0" style="background: linear-gradient(180deg, rgba(255,255,255,0.065) 0%, rgba(255,255,255,0.02) 100%); border: 1px solid rgba(255,255,255,0.08); box-shadow: inset 0 1px 0 rgba(255,255,255,0.09), 0 14px 34px -18px rgba(255,255,255,0.16); border-radius: 22px; padding: 10px; display: flex; flex-direction: column; gap: 12px; outline: none">
+<div style="position: relative; aspect-ratio: 4 / 5; border-radius: 16px; overflow: hidden; background: #0E0E11">
+<img src="{{m.img}}" alt="{{m.name}}" style="width: 100%; height: 100%; object-fit: cover; display: block">
+<span aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,0.6) 100%)"></span>
+<span style="position: absolute; left: 12px; bottom: 12px; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #050506; background: #FFBD59; padding: 5px 10px; border-radius: 999px">{{m.role}}</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px; padding: 0 6px 6px">
+<span style="font-weight: 800; font-size: 20px; color: #F5EAD6">{{m.name}}</span>
+<span style="font-size: 14px; font-weight: 600; color: #FF9F1B">{{m.title}}</span>
+<p class="bio" style="margin: 0; font-size: 14px; line-height: 1.5; color: #A1A1AA">{{m.bio}}</p>
+<button type="button" class="vermas" onClick="{{m.open}}" style="align-self: flex-start; margin-top: 10px; min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(68,143,138,0.55); background: transparent; color: #448F8A; font-family: Figtree, sans-serif; font-size: 13px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px">{{t.verMas}}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#448F8A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+</div>
+</div>
+</sc-for>
+<div style="border: 1px dashed rgba(255,255,255,0.18); border-radius: 22px; background: rgba(255,255,255,0.02); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; padding: 24px; aspect-ratio: 4 / 5; box-sizing: border-box">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#A1A1AA" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg>
+<span style="font-size: 15px; font-weight: 600; color: #D4D4D8">{{t.moreJury}}</span>
+</div>
+</div>
+<span style="font-size: 13px; color: #8A8A94">{{t.hoverHint}}</span>
+</div>
+<div id="mentores" style="background: linear-gradient(180deg, #141417 0%, #0B0B0D 100%); border: 1px solid rgba(255,255,255,0.09); box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 0 0 1px rgba(0,0,0,0.8), 0 0 48px rgba(255,255,255,0.035), 0 40px 90px -40px rgba(255,255,255,0.14); border-radius: 30px; padding: 28px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h2 style="margin: 0; font-weight: 600; font-size: 34px; line-height: 1.1; letter-spacing: -0.02em; color: #F5EAD6"><em style="font-family: 'Playfair Display', serif; font-style: italic; font-weight: 600; letter-spacing: -0.01em; color: #FFBD59">{{t.menEm}}</em></h2>
+<span style="font-size: 15px; color: #A1A1AA">{{t.menSub}}</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 16px; align-items: start">
+<sc-for list="{{mentors}}" as="m" hint-placeholder-count="2">
+<div class="pcard" tabindex="0" style="background: linear-gradient(180deg, rgba(255,255,255,0.065) 0%, rgba(255,255,255,0.02) 100%); border: 1px solid rgba(255,255,255,0.08); box-shadow: inset 0 1px 0 rgba(255,255,255,0.09), 0 14px 34px -18px rgba(255,255,255,0.16); border-radius: 22px; padding: 10px; display: flex; flex-direction: column; gap: 12px; outline: none">
+<div style="position: relative; aspect-ratio: 4 / 5; border-radius: 16px; overflow: hidden; background: #0E0E11">
+<img src="{{m.img}}" alt="{{m.name}}" style="width: 100%; height: 100%; object-fit: cover; display: block">
+<span aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,0.6) 100%)"></span>
+<span style="position: absolute; left: 12px; bottom: 12px; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #050506; background: #FFBD59; padding: 5px 10px; border-radius: 999px">{{m.role}}</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px; padding: 0 6px 6px">
+<span style="font-weight: 800; font-size: 20px; color: #F5EAD6">{{m.name}}</span>
+<span style="font-size: 14px; font-weight: 600; color: #FF9F1B">{{m.title}}</span>
+<p class="bio" style="margin: 0; font-size: 14px; line-height: 1.5; color: #A1A1AA">{{m.bio}}</p>
+<button type="button" class="vermas" onClick="{{m.open}}" style="align-self: flex-start; margin-top: 10px; min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(68,143,138,0.55); background: transparent; color: #448F8A; font-family: Figtree, sans-serif; font-size: 13px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px">{{t.verMas}}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#448F8A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+</div>
+</div>
+</sc-for>
+<div style="border: 1px dashed rgba(255,255,255,0.18); border-radius: 22px; background: rgba(255,255,255,0.02); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; padding: 24px; aspect-ratio: 4 / 5; box-sizing: border-box">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#A1A1AA" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg>
+<span style="font-size: 15px; font-weight: 600; color: #D4D4D8">{{t.moreMentors}}</span>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 7 PREMIOS -->
+<section id="premios" style="max-width: 1240px; margin: 0 auto; padding: 48px 24px; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 8px; align-items: center; text-align: center">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #FF9F1B">{{t.preLabel}}</span>
+<h2 style="margin: 0; font-weight: 600; font-size: clamp(2.1rem, 3.8vw, 3.2rem); line-height: 1.05; letter-spacing: -0.03em; color: #F5EAD6">{{t.preA}}<em style="font-family: 'Playfair Display', serif; font-style: italic; font-weight: 600; letter-spacing: -0.01em; color: #FFBD59">{{t.preEm}}</em></h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px">
+<div class="lift" style="padding: 30px; background: linear-gradient(180deg, rgba(255,255,255,0.065) 0%, rgba(255,255,255,0.02) 100%); border: 1px solid rgba(255,255,255,0.08); box-shadow: inset 0 1px 0 rgba(255,255,255,0.09), 0 14px 34px -18px rgba(255,255,255,0.16); border-radius: 26px; display: flex; flex-direction: column; gap: 14px">
+<span style="width: 52px; height: 52px; border-radius: 16px; background: rgba(255,189,89,0.12); display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFBD59" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"></rect><circle cx="12" cy="12" r="3"></circle></svg></span>
+<span style="font-weight: 800; font-size: 32px; letter-spacing: -0.02em; color: #F5EAD6">{{t.p1t}}</span><span style="font-size: 16px; color: #A1A1AA">{{t.p1b}}</span>
+</div>
+<div class="lift" style="padding: 30px; background: linear-gradient(180deg, rgba(255,255,255,0.065) 0%, rgba(255,255,255,0.02) 100%); border: 1px solid rgba(255,255,255,0.08); box-shadow: inset 0 1px 0 rgba(255,255,255,0.09), 0 14px 34px -18px rgba(255,255,255,0.16); border-radius: 26px; display: flex; flex-direction: column; gap: 14px">
+<span style="width: 52px; height: 52px; border-radius: 16px; background: rgba(255,189,89,0.12); display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFBD59" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg></span>
+<span style="font-weight: 800; font-size: 32px; letter-spacing: -0.02em; color: #F5EAD6">{{t.p2t}}</span><span style="font-size: 16px; color: #A1A1AA">{{t.p2b}}</span>
+</div>
+<div class="lift" style="padding: 30px; background: linear-gradient(180deg, rgba(255,255,255,0.065) 0%, rgba(255,255,255,0.02) 100%); border: 1px solid rgba(255,255,255,0.08); box-shadow: inset 0 1px 0 rgba(255,255,255,0.09), 0 14px 34px -18px rgba(255,255,255,0.16); border-radius: 26px; display: flex; flex-direction: column; gap: 14px">
+<span style="width: 52px; height: 52px; border-radius: 16px; background: rgba(255,189,89,0.12); display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFBD59" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="2"></rect><path d="M16 10l6-3v10l-6-3"></path></svg></span>
+<span style="font-weight: 800; font-size: 32px; letter-spacing: -0.02em; color: #F5EAD6">{{t.p3t}}</span><span style="font-size: 16px; color: #A1A1AA">{{t.p3b}}</span>
+</div>
+</div>
+</section>
+
+<!-- 8 CUATRO SURCOS -->
+<section id="como" style="max-width: 1240px; margin: 0 auto; padding: 48px 24px">
+<div style="background: linear-gradient(180deg, #141417 0%, #0B0B0D 100%); border: 1px solid rgba(255,255,255,0.09); box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 0 0 1px rgba(0,0,0,0.8), 0 0 48px rgba(255,255,255,0.035), 0 40px 90px -40px rgba(255,255,255,0.14); border-radius: 32px; padding: clamp(28px, 4vw, 48px); display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 8px; max-width: 720px">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #FF9F1B">{{t.nav4}}</span>
+<h2 style="margin: 0; font-weight: 600; font-size: clamp(2.1rem, 3.8vw, 3.2rem); line-height: 1.05; letter-spacing: -0.03em; color: #F5EAD6">{{t.surA}}<em style="font-family: 'Playfair Display', serif; font-style: italic; font-weight: 600; letter-spacing: -0.01em; color: #FFBD59">{{t.surEm}}</em>{{t.surB}}</h2>
+</div>
+<a class="btn-outline" href="#faq" style="color: #F4F4F5; text-decoration: none; font-weight: 600; padding: 0 20px; min-height: 48px; border-radius: 999px; border: 1.5px solid #448F8A; display: inline-flex; align-items: center">{{t.rules}}</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 14px">
+<sc-for list="{{t.steps}}" as="s" hint-placeholder-count="4">
+<div class="lift" style="padding: 26px; background: linear-gradient(180deg, rgba(255,255,255,0.065) 0%, rgba(255,255,255,0.02) 100%); border: 1px solid rgba(255,255,255,0.08); box-shadow: inset 0 1px 0 rgba(255,255,255,0.09), 0 14px 34px -18px rgba(255,255,255,0.16); border-radius: 22px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-family: 'Playfair Display', serif; font-style: italic; font-weight: 700; font-size: 40px; line-height: 1; color: #FF9F1B">{{s.n}}</span>
+<h3 style="margin: 0; font-size: 22px; font-weight: 700; color: #F5EAD6">{{s.a}}<em style="font-family: 'Playfair Display', serif; font-style: italic; font-weight: 600; color: #FFBD59">{{s.em}}</em></h3>
+<p style="margin: 0; font-size: 15px; color: #A1A1AA">{{s.body}}</p>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<!-- LISTA DE ESPERA -->
+<section id="lista" style="max-width: 760px; margin: 0 auto; padding: 72px 24px 48px">
+<div style="display: flex; flex-direction: column; gap: 20px">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #FF9F1B">{{t.listaLabel}}</span>
+<h2 style="margin: 0; font-weight: 600; font-size: clamp(2.1rem, 3.8vw, 3.2rem); line-height: 1.05; letter-spacing: -0.03em; color: #F5EAD6">{{t.listaA}}<em style="font-family: 'Playfair Display', serif; font-style: italic; font-weight: 600; letter-spacing: -0.01em; color: #FFBD59">{{t.listaEm}}</em></h2>
+<p style="margin: 0; font-size: 18px; color: #A1A1AA; max-width: 540px">{{t.heroBody}}</p>
+<sc-if value="{{notSent}}" hint-placeholder-val="{{ true }}">
+<form onSubmit="{{submit}}" style="display: flex; flex-direction: column; gap: 16px; padding: 22px; background: linear-gradient(180deg, #141417 0%, #0B0B0D 100%); border: 1px solid rgba(255,255,255,0.09); box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 0 0 1px rgba(0,0,0,0.8), 0 0 48px rgba(255,255,255,0.035), 0 40px 90px -40px rgba(255,255,255,0.14); border-radius: 26px; max-width: 560px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 14px; font-weight: 500; color: #A1A1AA">{{t.roleLabel}}</span>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; padding: 5px; background: rgba(255,255,255,0.04); border-radius: 999px; align-self: flex-start">
+<sc-for list="{{roles}}" as="r" hint-placeholder-count="2">
+<button type="button" onClick="{{r.pick}}" aria-pressed="{{r.on}}" style="{{r.style}}">{{r.label}}</button>
+</sc-for>
+</div>
+</div>
+<sc-if value="{{isArtist}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<span style="font-size: 14px; font-weight: 500; color: #A1A1AA">{{t.pulzLead}}</span>
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px">
+<li style="display: flex; gap: 14px; align-items: flex-start"><span style="width: 30px; height: 30px; border-radius: 50%; background: rgba(255,159,27,0.14); color: #FF9F1B; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0">1</span><span style="font-size: 16px; color: #F4F4F5; padding-top: 3px">{{t.pulz1}}</span></li>
+<li style="display: flex; gap: 14px; align-items: flex-start"><span style="width: 30px; height: 30px; border-radius: 50%; background: rgba(255,159,27,0.14); color: #FF9F1B; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0">2</span><span style="font-size: 16px; color: #F4F4F5; padding-top: 3px">{{t.pulz2}}</span></li>
+<li style="display: flex; gap: 14px; align-items: flex-start"><span style="width: 30px; height: 30px; border-radius: 50%; background: rgba(255,159,27,0.14); color: #FF9F1B; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0">3</span><span style="font-size: 16px; color: #F4F4F5; padding-top: 3px">{{t.pulz3}}</span></li>
+</ol>
+<p style="margin: 0; font-size: 15px; color: #D4D4D8">{{t.pulzAuto}}</p>
+<a class="btn-deep" href="https://www.pulzmusic.com/for-artists" target="_blank" rel="noopener" style="align-self: flex-start; background: #367D78; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 15px; padding: 0 24px; min-height: 52px; border-radius: 999px; display: inline-flex; align-items: center; gap: 10px">{{t.pulzCta}}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></a>
+<div style="display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: 16px; background: rgba(255,189,89,0.08); border: 1px solid rgba(255,189,89,0.3)">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFBD59" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 1px"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v5M12 16.5v.5"></path></svg>
+<span style="font-size: 14px; line-height: 1.5; color: #F5EAD6"><strong style="font-weight: 700; color: #FFBD59">{{t.pulzImp}}</strong> {{t.pulzRule}}</span>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{isFan}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<span style="font-size: 14px; font-weight: 500; color: #A1A1AA">{{t.fanLead}}</span>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px">
+<li style="display: flex; gap: 12px; align-items: flex-start"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#448F8A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 2px"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span style="font-size: 16px; color: #F4F4F5">{{t.fan1}}</span></li>
+<li style="display: flex; gap: 12px; align-items: flex-start"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#448F8A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 2px"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span style="font-size: 16px; color: #F4F4F5">{{t.fan2}}</span></li>
+<li style="display: flex; gap: 12px; align-items: flex-start"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#448F8A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 2px"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span style="font-size: 16px; color: #F4F4F5">{{t.fan3}}</span></li>
+</ul>
+<a class="btn-deep" href="https://www.pulzmusic.com" target="_blank" rel="noopener" style="align-self: flex-start; background: #367D78; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 15px; padding: 0 24px; min-height: 52px; border-radius: 999px; display: inline-flex; align-items: center; gap: 10px">{{t.fanCta}}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></a>
+</div>
+</sc-if>
+
+</form>
+</sc-if>
+<sc-if value="{{sent}}" hint-placeholder-val="{{ false }}">
+<div role="status" style="display: flex; align-items: center; gap: 14px; padding: 22px; background: rgba(68,143,138,0.08); border: 1px solid rgba(68,143,138,0.35); border-radius: 26px; max-width: 560px">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#448F8A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M8 12.5l2.6 2.6L16 9.5"></path></svg>
+<span style="font-size: 17px; font-weight: 500">{{t.thanks}}</span>
+</div>
+</sc-if>
+
+</div>
+</section>
+
+<!-- 2 TOP 20 + GANADORES -->
+<section id="ganadores" style="max-width: 920px; margin: 0 auto; padding: 40px 24px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 8px; align-items: center; text-align: center">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #FF9F1B">{{t.ganLabel}}</span>
+<h2 style="margin: 0; font-weight: 600; font-size: clamp(1.8rem, 3vw, 2.4rem); line-height: 1.05; letter-spacing: -0.03em; color: #F5EAD6">{{t.ganA}}<em style="font-family: 'Playfair Display', serif; font-style: italic; font-weight: 600; letter-spacing: -0.01em; color: #FFBD59">{{t.ganEm}}</em></h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 14px">
+<figure class="t20" style="margin: 0; position: relative; aspect-ratio: 3 / 2; border-radius: 18px; overflow: hidden; background: linear-gradient(180deg, #141417 0%, #0B0B0D 100%); border: 1px solid rgba(255,255,255,0.09); box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 0 0 1px rgba(0,0,0,0.8), 0 0 48px rgba(255,255,255,0.035), 0 40px 90px -40px rgba(255,255,255,0.14)">
+<img src="assets/top20-t1.jpg" alt="{{t.t20Alt1}}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+<span aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5,5,6,0) 50%, rgba(5,5,6,0.85) 100%)"></span>
+<figcaption style="position: absolute; left: 16px; right: 16px; bottom: 12px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px">
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 13px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #FF9F1B">{{t.t20Label1}}</span><span style="font-weight: 600; font-size: 20px; color: #F5EAD6">Top <em style="font-family: 'Playfair Display', serif; font-style: italic; font-weight: 600; letter-spacing: -0.01em; color: #FFBD59">20</em></span></div>
+</figcaption>
+</figure>
+<figure class="t20" style="margin: 0; position: relative; aspect-ratio: 3 / 2; border-radius: 18px; overflow: hidden; background: linear-gradient(180deg, #141417 0%, #0B0B0D 100%); border: 1px solid rgba(255,255,255,0.09); box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 0 0 1px rgba(0,0,0,0.8), 0 0 48px rgba(255,255,255,0.035), 0 40px 90px -40px rgba(255,255,255,0.14)">
+<img src="assets/top20-t2.jpg" alt="{{t.t20Alt2}}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+<span aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5,5,6,0) 50%, rgba(5,5,6,0.85) 100%)"></span>
+<figcaption style="position: absolute; left: 16px; right: 16px; bottom: 12px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px">
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 13px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #FF9F1B">{{t.t20Label2}}</span><span style="font-weight: 600; font-size: 20px; color: #F5EAD6">Top <em style="font-family: 'Playfair Display', serif; font-style: italic; font-weight: 600; letter-spacing: -0.01em; color: #FFBD59">20</em></span></div>
+</figcaption>
+</figure>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 14px">
+<article style="background: linear-gradient(180deg, #141417 0%, #0B0B0D 100%); border: 1px solid rgba(255,255,255,0.09); box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 0 0 1px rgba(0,0,0,0.8), 0 0 48px rgba(255,255,255,0.035), 0 40px 90px -40px rgba(255,255,255,0.14); border-radius: 16px; padding: 10px; display: flex; align-items: center; gap: 12px">
+<div style="position: relative; width: 112px; flex-shrink: 0; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #000">
+<sc-if value="{{v1Playing}}" hint-placeholder-val="{{ false }}">
+<iframe src="https://www.youtube-nocookie.com/embed/ay4MkMBmkEI?autoplay=1&amp;rel=0" title="Marcelo Castillo" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen="allowfullscreen" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0"></iframe>
+</sc-if>
+<sc-if value="{{v1Idle}}" hint-placeholder-val="{{ true }}">
+<button type="button" onClick="{{playV1}}" aria-label="{{t.playVideo}} Marcelo Castillo" style="position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; cursor: pointer; background: #000">
+<img src="https://img.youtube.com/vi/ay4MkMBmkEI/hqdefault.jpg" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0.85">
+<span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center"><span style="width: 34px; height: 34px; border-radius: 50%; background: rgba(5,5,6,0.6); border: 1px solid rgba(255,255,255,0.25); display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="#FFBD59" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"></path></svg></span></span>
+</button>
+</sc-if>
+</div>
+<div style="display: flex; flex-direction: column; gap: 3px; flex: 1; min-width: 0">
+<span style="font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #FF9F1B">{{t.g1Label}}</span>
+<span style="font-weight: 600; font-size: 17px; line-height: 1.2; color: #F5EAD6">Marcelo <em style="font-family: 'Playfair Display', serif; font-style: italic; font-weight: 600; letter-spacing: -0.01em; color: #FFBD59">Castillo</em></span>
+<a href="https://www.pulzmusic.com/artists/marcelo-castillo" target="_blank" rel="noopener" style="align-self: flex-start; font-size: 13px; font-weight: 600; text-decoration: none; padding: 4px 0">{{t.listen}}</a>
+</div>
+<span style="display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: #FFBD59; flex-shrink: 0; margin-right: 6px" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#050506" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"></path><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"></path></svg></span>
+</article>
+<article style="background: linear-gradient(180deg, #141417 0%, #0B0B0D 100%); border: 1px solid rgba(255,255,255,0.09); box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 0 0 1px rgba(0,0,0,0.8), 0 0 48px rgba(255,255,255,0.035), 0 40px 90px -40px rgba(255,255,255,0.14); border-radius: 16px; padding: 10px; display: flex; align-items: center; gap: 12px">
+<div style="width: 112px; flex-shrink: 0; aspect-ratio: 16 / 9; border-radius: 12px; border: 1px dashed rgba(255,189,89,0.3); background: #0E0E11; box-sizing: border-box; display: flex; align-items: center; justify-content: center"><span style="width: 34px; height: 34px; border-radius: 50%; background: rgba(5,5,6,0.6); border: 1px solid rgba(255,255,255,0.25); display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="#FFBD59" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"></path></svg></span></div>
+<div style="display: flex; flex-direction: column; gap: 3px; flex: 1; min-width: 0">
+<span style="font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #FF9F1B">{{t.g2Label}}</span>
+<span style="font-weight: 600; font-size: 17px; line-height: 1.2; color: #F5EAD6">{{t.g2A}}<em style="font-family: 'Playfair Display', serif; font-style: italic; font-weight: 600; letter-spacing: -0.01em; color: #FFBD59">{{t.g2Em}}</em></span>
+<a href="https://www.cuentamelocantando.com/editions/peru-2026" target="_blank" rel="noopener" style="align-self: flex-start; font-size: 13px; font-weight: 600; text-decoration: none; padding: 4px 0">{{t.voteShort}}</a>
+</div>
+<span style="display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; border: 1.5px dashed rgba(255,189,89,0.5); flex-shrink: 0; margin-right: 6px" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFBD59" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"></path></svg></span>
+</article>
+</div>
+</section>
+
+<!-- 6 LA PRIMERA TEMPORADA -->
+<section style="max-width: 1240px; margin: 0 auto; padding: 48px 24px">
+<div style="background: linear-gradient(180deg, #141417 0%, #0B0B0D 100%); border: 1px solid rgba(255,255,255,0.09); box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 0 0 1px rgba(0,0,0,0.8), 0 0 48px rgba(255,255,255,0.035), 0 40px 90px -40px rgba(255,255,255,0.14); border-radius: 32px; padding: clamp(28px, 4vw, 48px); display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #FF9F1B">{{t.statLabel}}</span>
+<h2 style="margin: 0; font-weight: 600; font-size: clamp(2.1rem, 3.8vw, 3.2rem); line-height: 1.05; letter-spacing: -0.03em; color: #F5EAD6">{{t.statA}}<em style="font-family: 'Playfair Display', serif; font-style: italic; font-weight: 600; letter-spacing: -0.01em; color: #FFBD59">{{t.statEm}}</em></h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 14px">
+<div class="lift" style="padding: 26px; background: linear-gradient(180deg, rgba(255,255,255,0.065) 0%, rgba(255,255,255,0.02) 100%); border: 1px solid rgba(255,255,255,0.08); box-shadow: inset 0 1px 0 rgba(255,255,255,0.09), 0 14px 34px -18px rgba(255,255,255,0.16); border-radius: 22px; display: flex; flex-direction: column; gap: 4px"><span style="font-weight: 800; font-size: 56px; line-height: 1.05; letter-spacing: -0.03em; color: #FFBD59">9.24M</span><span style="font-size: 15px; color: #A1A1AA">{{t.stat1}}</span></div>
+<div class="lift" style="padding: 26px; background: linear-gradient(180deg, rgba(255,255,255,0.065) 0%, rgba(255,255,255,0.02) 100%); border: 1px solid rgba(255,255,255,0.08); box-shadow: inset 0 1px 0 rgba(255,255,255,0.09), 0 14px 34px -18px rgba(255,255,255,0.16); border-radius: 22px; display: flex; flex-direction: column; gap: 4px"><span style="font-weight: 800; font-size: 56px; line-height: 1.05; letter-spacing: -0.03em; color: #FF9F1B">14K</span><span style="font-size: 15px; color: #A1A1AA">{{t.stat2}}</span></div>
+<div class="lift" style="padding: 26px; background: linear-gradient(180deg, rgba(255,255,255,0.065) 0%, rgba(255,255,255,0.02) 100%); border: 1px solid rgba(255,255,255,0.08); box-shadow: inset 0 1px 0 rgba(255,255,255,0.09), 0 14px 34px -18px rgba(255,255,255,0.16); border-radius: 22px; display: flex; flex-direction: column; gap: 4px"><span style="font-weight: 800; font-size: 56px; line-height: 1.05; letter-spacing: -0.03em; color: #F5EAD6">415</span><span style="font-size: 15px; color: #A1A1AA">{{t.stat3}}</span></div>
+</div>
+<span style="align-self: center; font-size: 14px; font-weight: 700; letter-spacing: 0.24em; color: #FF9F1B">{{t.statTag}}</span>
+</div>
+</section>
+
+<!-- 9 EL EQUIPO -->
+<section style="max-width: 1240px; margin: 0 auto; padding: 48px 24px; display: flex; flex-direction: column; gap: 24px">
+<div id="equipo" style="background: linear-gradient(180deg, #141417 0%, #0B0B0D 100%); border: 1px solid rgba(255,255,255,0.09); box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 0 0 1px rgba(0,0,0,0.8), 0 0 48px rgba(255,255,255,0.035), 0 40px 90px -40px rgba(255,255,255,0.14); border-radius: 30px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-weight: 600; font-size: 34px; line-height: 1.1; letter-spacing: -0.02em; color: #F5EAD6; margin-bottom: 6px">{{t.eqA}}<em style="font-family: 'Playfair Display', serif; font-style: italic; font-weight: 600; letter-spacing: -0.01em; color: #FFBD59">{{t.eqEm}}</em></h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 16px; align-items: start">
+<sc-for list="{{t.team}}" as="m" hint-placeholder-count="2">
+<div class="pcard team" tabindex="0" style="background: linear-gradient(180deg, rgba(255,255,255,0.065) 0%, rgba(255,255,255,0.02) 100%); border: 1px solid rgba(255,255,255,0.08); box-shadow: inset 0 1px 0 rgba(255,255,255,0.09), 0 14px 34px -18px rgba(255,255,255,0.16); border-radius: 22px; padding: 10px; display: flex; flex-direction: column; gap: 12px; outline: none">
+<div style="position: relative; aspect-ratio: 4 / 5; border-radius: 16px; overflow: hidden; background: #0E0E11">
+<img src="{{m.img}}" alt="{{m.name}}" style="width: 100%; height: 100%; object-fit: cover; display: block">
+<span aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,0.6) 100%)"></span>
+<span style="position: absolute; left: 12px; bottom: 12px; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #050506; background: #448F8A; padding: 5px 10px; border-radius: 999px">{{t.eqTag}}</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px; padding: 0 6px 6px">
+<span style="font-weight: 800; font-size: 20px; color: #F5EAD6">{{m.name}}</span>
+<span style="font-size: 14px; font-weight: 600; color: #FF9F1B">{{m.role}}</span>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<!-- 10 PULZ MUSIC -->
+<section class="pulz" style="position: relative; max-width: 1240px; margin: 0 auto; padding: 56px 24px; display: flex; flex-direction: column; gap: 28px">
+<div aria-hidden="true" style="position: absolute; top: 10%; left: 50%; transform: translateX(-50%); width: 70%; height: 70%; border-radius: 50%; background: #E0106A; opacity: 0.07; filter: blur(120px); pointer-events: none"></div>
+<div style="position: relative; display: flex; flex-direction: column; gap: 8px; align-items: center; text-align: center">
+<a href="https://www.pulzmusic.com/artists" target="_blank" rel="noopener" aria-label="Powered by Pulz Music" style="display: inline-flex; align-items: center; gap: 12px; margin-bottom: 8px; text-decoration: none"><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #ADA590">Powered by</span><img src="assets/pulz-logo.svg" alt="Pulz Music" style="height: 22px; width: auto; display: block"></a>
+<h2 style="margin: 0; font-weight: 600; font-size: clamp(2.1rem, 3.8vw, 3.2rem); line-height: 1.05; letter-spacing: -0.03em; color: #F4F4F5">{{t.platA}}{{t.platEm}}{{t.platB}}</h2>
+<p style="margin: 6px 0 0; font-size: 18px; line-height: 1.6; color: #A1A1AA; max-width: 620px">{{t.platDesc}}</p>
+<a class="btn-pulz" href="https://www.pulzmusic.com/artists" target="_blank" rel="noopener" style="margin-top: 10px; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 15px; padding: 0 24px; min-height: 48px; border-radius: 999px; background: #E0106A; border: 0; display: inline-flex; align-items: center; gap: 8px">{{t.platCta}}<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></a>
+</div>
+<div style="position: relative; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px">
+<sc-for list="{{t.plat}}" as="f" hint-placeholder-count="3">
+<div class="lift pulzcard" style="padding: 28px; background: linear-gradient(180deg, rgba(224,16,106,0.09) 0%, rgba(255,255,255,0.02) 100%); border: 1px solid rgba(238,130,167,0.22); box-shadow: inset 0 1px 0 rgba(255,255,255,0.09), 0 14px 34px -18px rgba(255,255,255,0.16); border-radius: 24px; display: flex; flex-direction: column; gap: 10px">
+<span style="align-self: flex-start; font-size: 13px; font-weight: 700; color: #EE82A7; background: rgba(224,16,106,0.16); padding: 4px 10px; border-radius: 999px">{{f.n}}</span>
+<h3 style="margin: 0; font-size: 21px; font-weight: 700; color: #FFFFFF">{{f.title}}</h3>
+<p style="margin: 0; font-size: 15px; color: #ADA590">{{f.body}}</p>
+</div>
+</sc-for>
+</div>
+</section>
+
+<!-- 12 AUSPICIADORES · ALIADOS ESTRATÉGICOS -->
+<section id="auspiciadores" style="max-width: 1240px; margin: 0 auto; padding: 48px 24px">
+<div style="border-radius: 30px; padding: clamp(24px, 4vw, 44px); background: linear-gradient(180deg, #141417 0%, #0B0B0D 100%); border: 1px solid rgba(255,189,89,0.22); box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 0 0 1px rgba(0,0,0,0.8), 0 0 48px rgba(255,255,255,0.035), 0 40px 90px -40px rgba(255,255,255,0.14); display: flex; flex-direction: column; gap: 28px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 36px; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #FF9F1B">{{t.spLabel}}</span>
+<h2 style="margin: 0; font-weight: 600; font-size: clamp(2rem, 3.4vw, 2.8rem); line-height: 1.05; letter-spacing: -0.03em; color: #F5EAD6">{{t.spA}}<em style="font-family: 'Playfair Display', serif; font-style: italic; font-weight: 600; letter-spacing: -0.01em; color: #FFBD59">{{t.spEm}}</em></h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #A1A1AA">{{t.spBody}}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{t.spTags}}" as="tg" hint-placeholder-count="3"><span style="font-size: 13px; font-weight: 600; color: #F5EAD6; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); padding: 6px 12px; border-radius: 999px">{{tg.x}}</span></sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 4px">
+<sc-if value="{{spClosed}}" hint-placeholder-val="{{ true }}">
+<button type="button" class="btn-deep" onClick="{{openSp}}" style="min-height: 50px; padding: 0 24px; border: 0; border-radius: 999px; background: #367D78; color: #FFFFFF; font-family: Figtree, sans-serif; font-weight: 700; font-size: 15px; cursor: pointer; display: inline-flex; align-items: center; gap: 10px">{{t.spCta}}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></button>
+</sc-if>
+<a href="mailto:hola@mantramn.com?subject=CC%20Miami%20Sponsor%20Deck" style="font-size: 15px; font-weight: 600; text-decoration: none; padding: 12px 4px">{{t.spDeck}}</a>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{slots6}}" as="sl" hint-placeholder-count="6">
+<div style="height: 84px; border-radius: 16px; border: 1px dashed rgba(255,189,89,0.25); background: rgba(255,255,255,0.02); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; color: #8A8A94; text-align: center; padding: 8px">{{t.logoSlot}}</div>
+</sc-for>
+</div>
+</div>
+<sc-if value="{{spFormOpen}}" hint-placeholder-val="{{ false }}">
+<form onSubmit="{{sendSp}}" style="display: flex; flex-direction: column; gap: 22px; padding: clamp(20px, 3vw, 32px); border-radius: 26px; background: linear-gradient(180deg, #141417 0%, #0B0B0D 100%); border: 1px solid rgba(255,255,255,0.09); box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 0 0 1px rgba(0,0,0,0.8), 0 0 48px rgba(255,255,255,0.035), 0 40px 90px -40px rgba(255,255,255,0.14)">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-weight: 700; font-size: 22px; color: #F5EAD6">{{t.spFormTitle}}</span>
+<span style="font-size: 15px; color: #A1A1AA">{{t.spFormSub}}</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 14px; font-weight: 600; color: #F4F4F5">{{t.qRubro}}</span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{rubros}}" as="c" hint-placeholder-count="8"><button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="{{c.style}}">{{c.label}}</button></sc-for></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 14px; font-weight: 600; color: #F4F4F5">{{t.qForma}} <span style="font-weight: 400; color: #8A8A94">{{t.qFormaHint}}</span></span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{formas}}" as="c" hint-placeholder-count="6"><button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="{{c.style}}">{{c.label}}</button></sc-for></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 14px">
+<div style="display: flex; flex-direction: column; gap: 6px; flex: 1 1 220px"><label for="sp-nombre" style="font-size: 13px; font-weight: 500; color: #A1A1AA">{{t.fNombre}}</label><input id="sp-nombre" type="text" required="required" style="min-height: 50px; box-sizing: border-box; padding: 0 16px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.12); background: rgba(5,5,6,0.7); color: #F4F4F5; font-size: 16px; font-family: Figtree, sans-serif"></div>
+<div style="display: flex; flex-direction: column; gap: 6px; flex: 1 1 220px"><label for="sp-empresa" style="font-size: 13px; font-weight: 500; color: #A1A1AA">{{t.fEmpresa}}</label><input id="sp-empresa" type="text" required="required" style="min-height: 50px; box-sizing: border-box; padding: 0 16px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.12); background: rgba(5,5,6,0.7); color: #F4F4F5; font-size: 16px; font-family: Figtree, sans-serif"></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 14px">
+<div style="display: flex; flex-direction: column; gap: 6px; flex: 1 1 220px"><label for="sp-correo" style="font-size: 13px; font-weight: 500; color: #A1A1AA">{{t.fCorreo}}</label><input id="sp-correo" type="email" required="required" style="min-height: 50px; box-sizing: border-box; padding: 0 16px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.12); background: rgba(5,5,6,0.7); color: #F4F4F5; font-size: 16px; font-family: Figtree, sans-serif"></div>
+<div style="display: flex; flex-direction: column; gap: 6px; flex: 1 1 220px"><label for="sp-tel" style="font-size: 13px; font-weight: 500; color: #A1A1AA">{{t.fTel}}</label><input id="sp-tel" type="tel" style="min-height: 50px; box-sizing: border-box; padding: 0 16px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.12); background: rgba(5,5,6,0.7); color: #F4F4F5; font-size: 16px; font-family: Figtree, sans-serif"></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="sp-msg" style="font-size: 13px; font-weight: 500; color: #A1A1AA">{{t.fMsg}}</label><textarea id="sp-msg" rows="3" style="padding: 14px 16px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.12); background: rgba(5,5,6,0.7); color: #F4F4F5; font-size: 16px; font-family: Figtree, sans-serif; resize: vertical"></textarea></div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px">
+<button type="submit" class="btn-deep" style="min-height: 56px; padding: 0 30px; border: 0; border-radius: 999px; background: #367D78; color: #FFFFFF; font-family: Figtree, sans-serif; font-weight: 700; font-size: 16px; cursor: pointer">{{t.fSend}}</button>
+<span style="font-size: 14px; color: #8A8A94">{{t.fOr}} <a href="mailto:hola@mantramn.com">hola@mantramn.com</a></span>
+</div>
+<sc-if value="{{spSent}}" hint-placeholder-val="{{ false }}">
+<div role="status" style="padding: 16px 18px; border-radius: 16px; background: rgba(68,143,138,0.08); border: 1px solid rgba(68,143,138,0.35); font-size: 15px; color: #F4F4F5">{{t.fDone}}</div>
+</sc-if>
+</form>
+</sc-if>
+</div>
+</section>
+
+<!-- 13 ALIADOS -->
+<section style="max-width: 1240px; margin: 0 auto; padding: 48px 24px">
+<div style="background: linear-gradient(180deg, #141417 0%, #0B0B0D 100%); border: 1px solid rgba(255,255,255,0.09); box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 0 0 1px rgba(0,0,0,0.8), 0 0 48px rgba(255,255,255,0.035), 0 40px 90px -40px rgba(255,255,255,0.14); border-radius: 32px; padding: clamp(24px, 4vw, 40px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 12px"><span style="font-size: 13px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #FF9F1B">{{t.allyLabel}}</span><div style="display: flex; flex-wrap: wrap; gap: 10px"><span style="font-size: 15px; font-weight: 600; color: #F5EAD6; padding: 12px 18px; border-radius: 14px; background: linear-gradient(180deg, rgba(255,255,255,0.065) 0%, rgba(255,255,255,0.02) 100%); border: 1px solid rgba(255,255,255,0.08); box-shadow: inset 0 1px 0 rgba(255,255,255,0.09), 0 14px 34px -18px rgba(255,255,255,0.16)">Mantra Media Network</span><span style="font-size: 15px; font-weight: 600; color: #F5EAD6; padding: 12px 18px; border-radius: 14px; background: linear-gradient(180deg, rgba(255,255,255,0.065) 0%, rgba(255,255,255,0.02) 100%); border: 1px solid rgba(255,255,255,0.08); box-shadow: inset 0 1px 0 rgba(255,255,255,0.09), 0 14px 34px -18px rgba(255,255,255,0.16)">Soul Writing</span></div></div>
+<div style="display: flex; flex-direction: column; gap: 12px"><span style="font-size: 13px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #FF9F1B">{{t.techLabel}}</span><div style="display: flex; flex-wrap: wrap; gap: 10px"><span style="font-size: 15px; font-weight: 600; color: #F5EAD6; padding: 12px 18px; border-radius: 14px; background: linear-gradient(180deg, rgba(255,255,255,0.065) 0%, rgba(255,255,255,0.02) 100%); border: 1px solid rgba(255,255,255,0.08); box-shadow: inset 0 1px 0 rgba(255,255,255,0.09), 0 14px 34px -18px rgba(255,255,255,0.16)">Tozca</span></div></div>
+</div>
+</section>
+
+<!-- 14 FAQ -->
+<section id="faq" style="max-width: 900px; margin: 0 auto; padding: 48px 24px 64px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 8px; align-items: center; text-align: center">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #FF9F1B">FAQ</span>
+<h2 style="margin: 0; font-weight: 600; font-size: clamp(2.1rem, 3.8vw, 3.2rem); line-height: 1.05; letter-spacing: -0.03em; color: #F5EAD6">{{t.faqA}}<em style="font-family: 'Playfair Display', serif; font-style: italic; font-weight: 600; letter-spacing: -0.01em; color: #FFBD59">{{t.faqEm}}</em></h2>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{t.faq}}" as="q" hint-placeholder-count="6">
+<details style="background: linear-gradient(180deg, rgba(255,255,255,0.065) 0%, rgba(255,255,255,0.02) 100%); border: 1px solid rgba(255,255,255,0.08); box-shadow: inset 0 1px 0 rgba(255,255,255,0.09), 0 14px 34px -18px rgba(255,255,255,0.16); border-radius: 20px; padding: 0 22px">
+<summary style="display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; font-size: 18px; font-weight: 600; color: #F5EAD6">{{q.q}}<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#448F8A" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex-shrink: 0; transition: transform .2s ease"><path d="M12 5v14M5 12h14"></path></svg></summary>
+<p style="margin: 0 0 20px; font-size: 16px; color: #A1A1AA">{{q.a}}</p>
+</details>
+</sc-for>
+</div>
+</section>
+
+<!-- FINAL CTA -->
+<section style="max-width: 1240px; margin: 0 auto; padding: 72px 24px 104px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 20px">
+<h2 style="margin: 0; font-weight: 600; font-size: clamp(2.1rem, 3.8vw, 3.2rem); line-height: 1.05; letter-spacing: -0.03em; color: #F5EAD6; font-size: clamp(2.3rem, 4.6vw, 3.8rem); max-width: 820px">{{t.fA}}<em style="font-family: 'Playfair Display', serif; font-style: italic; font-weight: 600; letter-spacing: -0.01em; color: #FFBD59">{{t.fEm}}</em></h2>
+<p style="margin: 0; font-size: 19px; color: #A1A1AA; max-width: 560px">{{t.fBody}}</p>
+<a class="btn-deep" href="#lista" style="margin-top: 8px; background: #367D78; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 17px; padding: 0 30px; min-height: 56px; border-radius: 999px; display: inline-flex; align-items: center; gap: 10px">{{t.navCta}}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</section>
+
+<!-- FOOTER -->
+<footer style="border-top: 1px solid rgba(255,255,255,0.07)">
+<div style="max-width: 1240px; margin: 0 auto; padding: 48px 24px 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span style="font-weight: 700; font-size: 20px; color: #F5EAD6">Cuéntamelo <em style="font-family: 'Playfair Display', serif; font-style: italic; font-weight: 600; letter-spacing: -0.01em; color: #FFBD59">Cantando</em> <span style="font-size: 12px; letter-spacing: 0.14em; color: #FF9F1B">MIAMI</span></span>
+<span style="font-size: 15px; color: #A1A1AA; max-width: 380px">{{t.ftTag}}</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; font-size: 15px">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #FF9F1B">{{t.ftPlat}}</span>
+<a class="flink" href="https://www.cuentamelocantando.com/editions" target="_blank" rel="noopener">{{t.ftEdiciones}}</a>
+<a class="flink" href="https://www.pulzmusic.com/for-artists" target="_blank" rel="noopener">{{t.ftArtistas}}</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; font-size: 15px">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #FF9F1B">Legal</span>
+<a class="flink" href="https://www.cuentamelocantando.com/privacy" target="_blank" rel="noopener">{{t.ftPriv}}</a>
+<a class="flink" href="https://www.cuentamelocantando.com/terms" target="_blank" rel="noopener">{{t.ftTerms}}</a>
+<a class="flink" href="#">Cookies</a>
+</div>
+</div>
+<div style="max-width: 1240px; margin: 0 auto; padding: 20px 24px 36px; border-top: 1px solid rgba(255,255,255,0.06); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px; color: #8A8A94">
+<span>{{t.ftCopy}}</span>
+<span>{{t.ftBy}}</span>
+</div>
+</footer>
+
+<!-- PERFIL (página de jurado / mentor) -->
+<sc-if value="{{profOpen}}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-modal="true" aria-label="{{prof.name}}" style="position: fixed; inset: 0; z-index: 50; background: #050506; overflow-y: auto">
+<div aria-hidden="true" style="position: absolute; top: -200px; right: -160px; width: 600px; height: 600px; border-radius: 50%; background: #FFBD59; opacity: 0.07; filter: blur(150px)"></div>
+<div style="position: relative; max-width: 1100px; margin: 0 auto; padding: 28px 24px 80px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<button type="button" onClick="{{closeProfile}}" style="min-height: 48px; padding: 0 20px 0 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.14); background: rgba(40,40,46,0.55); color: #F4F4F5; font-family: Figtree, sans-serif; font-size: 15px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F4F4F5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>{{t.volver}}</button>
+<img src="assets/logo-cc.png" alt="Cuéntamelo Cantando" style="width: 64px; height: 64px">
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 40px; align-items: start">
+<div style="position: relative; aspect-ratio: 4 / 5; border-radius: 26px; overflow: hidden; border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 40px 90px -40px rgba(255,255,255,0.18); max-width: 440px">
+<img src="{{prof.img}}" alt="{{prof.name}}" style="width: 100%; height: 100%; object-fit: cover; display: block">
+<span style="position: absolute; left: 16px; bottom: 16px; font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #050506; background: #FFBD59; padding: 6px 12px; border-radius: 999px">{{prof.role}}</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 16px">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #FF9F1B">Cuéntamelo Cantando Miami</span>
+<h1 style="margin: 0; font-weight: 600; font-size: clamp(2.6rem, 5vw, 4rem); line-height: 1; letter-spacing: -0.03em; color: #F5EAD6">{{prof.name}}</h1>
+<span style="font-size: 18px; font-weight: 600; color: #FFBD59">{{prof.title}}</span>
+<p style="margin: 0; font-size: 18px; line-height: 1.65; color: #D4D4D8">{{prof.bio}}</p>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-weight: 600; font-size: clamp(1.8rem, 3vw, 2.4rem); letter-spacing: -0.02em; color: #F5EAD6">5 <em style="font-family: 'Playfair Display', serif; font-style: italic; font-weight: 600; letter-spacing: -0.01em; color: #FFBD59">{{t.trabajos}}</em></h2>
+<ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 12px">
+<sc-for list="{{prof.works}}" as="w" hint-placeholder-count="5">
+<li style="display: flex; align-items: flex-start; gap: 16px; padding: 18px 20px; background: linear-gradient(180deg, rgba(255,255,255,0.065) 0%, rgba(255,255,255,0.02) 100%); border: 1px solid rgba(255,255,255,0.08); box-shadow: inset 0 1px 0 rgba(255,255,255,0.09), 0 14px 34px -18px rgba(255,255,255,0.16); border-radius: 18px">
+<span style="font-family: 'Playfair Display', serif; font-style: italic; font-weight: 700; font-size: 26px; line-height: 1; color: #FF9F1B; width: 34px; flex-shrink: 0">{{w.n}}</span>
+<div style="display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 0">
+<span style="font-weight: 700; font-size: 17px; color: #F4F4F5">{{w.t}}</span>
+<span style="font-size: 14px; color: #A1A1AA">{{w.d}}</span>
+</div>
+<span style="font-size: 12px; font-weight: 700; color: #F5EAD6; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); padding: 4px 10px; border-radius: 999px; flex-shrink: 0">{{w.y}}</span>
+</li>
+</sc-for>
+</ol>
+<span style="font-size: 13px; color: #71717A">{{t.fuentesNota}}</span>
+</div>
+</div>
+</div>
+</sc-if>
+
+</div>
+</div>
+</template>
+
+<script>
+(function(){
+  class DCLogic { constructor(props){ this.props = props || {}; this.state = {}; } setState(p){ Object.assign(this.state, p); scheduleRender(); } forceUpdate(){ scheduleRender(); } }
+  window.DCLogic = DCLogic;
+  
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { lang: 'es', role: 'artist', sent: false, menu: false, season: 1, v1: false, profile: null, spOpen: false, spSent: false, rubro: null, formas: [] };
+  }
+  dict() {
+    return {
+      es: {
+        nav1: 'Ganadores', nav2: 'Jurado', nav3: 'Premios', nav4: 'Cómo funciona', nav5: 'Preguntas frecuentes', nav6: 'Auspiciadores', menuLabel: 'Menú', langLabel: 'Idioma', navCta: 'Quiero participar',
+        eyebrow: 'Miami, Florida · Primera Temporada',
+        heroSub: 'El concurso para cantautores',
+        tagA: 'Una canción. ', tagEm: 'Tu gran oportunidad.', heroSp: 'Quiero ser auspiciador', heroAlt: 'Cantautor con guitarra cantando en el escenario', listaLabel: 'Quiero participar', listaA: 'Sé el primero en ', listaEm: 'enterarte.',
+        heroBody: 'Cuéntamelo Cantando llega a Florida. Elige cómo quieres ser parte y prepárate para cuando abra la convocatoria.',
+        roleLabel: 'Me interesa como', roles: { artist: 'Artista', fan: 'Fan', sponsor: 'Auspiciador' },
+        emailLabel: 'Tu correo', emailPh: 'nombre@correo.com', submit: 'Quiero estar en la lista',
+        pulzLead: 'Los artistas participan desde Pulz Music:', pulz1: 'Crea tu perfil de artista en Pulz Music.', pulz2: 'Sube tu canción original.', pulz3: 'Elige esa canción para Cuéntamelo Cantando Miami.', pulzAuto: 'Cuando abra la convocatoria, tu canción se considera automáticamente en el concurso.', pulzCta: 'Crear mi perfil en Pulz', pulzImp: 'Importante:', pulzRule: 'la canción que elijas solo puede estar en Pulz Music, en ninguna otra plataforma, hasta el 1 de abril de 2027.', formNote: 'Sin spam. Solo fechas, bases y la apertura de inscripciones.',
+        thanks: '¡Listo! Estás en la lista. Te escribimos antes que a nadie.',
+        cardName: 'Tu nombre aquí', cardRole: 'Cantautor, Compositor, Florida', follow: 'Seguir',
+        cardTrack: 'Tu canción', cardTrackMeta: 'Original · Español / English',
+        tags: ['Artista principal', 'Compositor', 'Clasificado'],
+        cardActivity: 'subió su canción original', chip: 'Miami, Florida · Temporada 1',
+        ganLabel: 'Perú 2025 · 2026', ganA: 'Nuestros ', ganEm: 'Top 20', t20Label1: 'Temporada 1 · 2025', t20Label2: 'Temporada 2 · 2026', t20Alt1: 'Top 20 de la primera temporada', t20Alt2: 'Top 20 de la segunda temporada', ganador: 'Ganador', g1Label: 'Ganador Temporada 1 · 2025', g1Role: 'Perú 2025 · Artista firmado de Mantra Media Network', g2Label: 'Ganador Temporada 2 · 2026', votoAbierto: 'Votación abierta', g2A: 'Por ', g2Em: 'anunciar', g2Role: 'Perú 2026', g2Body: 'El jurado y el público están eligiendo al ganador de la segunda temporada. Tu voto cuenta.', vota: 'Vota por tu favorito', playVideo: 'Ver video de', verVideo: 'Ver video', enVivo: 'En vivo', v2Soon: 'El video del ganador de la segunda temporada se publica al anunciarlo.', voteShort: 'Vota aquí', sugLabel: 'Temporadas Perú 2025 · 2026', sugA: 'Artistas ', sugEm: 'sugeridos', tab1: 'Temporada 1', tab2: 'Temporada 2', seeAll: 'Ver todos los artistas', cantautor: 'Cantautor', porElegir: 'Por elegir', t1Label: 'Primera temporada · Perú 2025', t1Em: 'primera temporada', t2Label: 'Segunda temporada · Perú 2026', t2Em: 'segunda temporada', t2Role: 'Finalista · Perú 2026', finalista: 'Finalista', clasA: 'Los 20 ', clasEm: 'clasificados',
+        clasNote: 'Estos lugares todavía están libres. Uno puede ser tuyo.',
+        slotName: 'Tu nombre aquí', slotCity: 'Florida',
+        spLabel: 'Aliados estratégicos', spA: 'Auspiciadores de la ', spEm: 'Temporada Miami', spDeck: 'Pedir el sponsor deck', logoSlot: 'Tu marca aquí', spTags: [{ x: 'Cambia vidas cantando' }, { x: 'Apoya la cultura y el arte local' }, { x: 'Visibilidad con propósito' }],
+        spBody: 'Conecta tu marca con la nueva ola de cantautores de Florida. Cada temporada, cientos llegan con una canción y un sueño, y tu marca puede ser la que les abre la puerta. Armamos alianzas a la medida para marcas y agencias.',
+        spBody2: 'Sé parte de una comunidad musical donde tu marca es la que apoya la cultura y el arte local.',
+        spCta: 'Quiero ser aliado estratégico', spShort: 'Las marcas que apoyan Cuéntamelo Cantando Miami tienen su propio espacio. Cuéntanos de tu empresa y armamos la alianza contigo.', spGo: 'Ir a alianzas estratégicas',
+        spPoints: [
+          { t: 'Impacto que se ve', d: 'Tu apoyo se convierte en canciones producidas, videos y carreras que empiezan.' },
+          { t: 'Una comunidad que te recuerda', d: 'Artistas y fans que votan, comparten y siguen cada temporada.' },
+          { t: 'Visibilidad con propósito', d: 'Tu marca en contenido, conciertos y redes, al lado de la cultura y el arte local.' }
+        ],
+        spFormTitle: 'Hablemos de tu alianza', spFormSub: 'Elige lo que aplica y te contactamos.',
+        qRubro: '¿De qué rubro es tu marca?', qForma: '¿Cómo quieres participar?', qFormaHint: '(puedes elegir varias)',
+        rubros: ['Banca y finanzas', 'Bebidas y consumo masivo', 'Retail y centros comerciales', 'Hotelería y turismo', 'Tecnología y telecomunicaciones', 'Medios y entretenimiento', 'Salud y bienestar', 'Otro'],
+        formas: ['Patrocinador principal', 'Patrocinio de premios', 'Activaciones en vivo', 'Contenido y redes', 'Producto o servicio', 'Media partner'],
+        fNombre: 'Nombre', fEmpresa: 'Empresa', fCorreo: 'Correo', fTel: 'Teléfono (opcional)', fMsg: 'Mensaje (opcional)', fSend: 'Enviar solicitud', fOr: 'o escríbenos a',
+        fDone: 'Se abrió tu correo con la solicitud lista. Solo dale enviar. Si no se abrió, escríbenos a hola@mantramn.com.', fanLead: 'Los fans se suman desde Pulz Music:', fan1: 'Escucha primero a los nuevos cantautores.', fan2: 'Sigue a tus artistas favoritos.', fan3: 'Vota cuando abra la temporada.', fanCta: 'Unirme a Pulz como fan',
+        moreJury: 'Más jurados por anunciar', moreMentors: 'Más mentores por anunciar', hoverHint: 'Pasa el cursor sobre cada foto para conocer más.', verMas: 'Ver más', volver: 'Volver', trabajos: 'trabajos destacados', fuentesNota: 'Información tomada de fuentes públicas.', jury: [ { id: 'richard-bravo', img: 'assets/jurado/richard-bravo.jpg', name: 'Richard Bravo', role: 'Jurado', title: '3× Latin Grammy · Percusionista y productor', bio: 'Percusionista, baterista y productor venezolano radicado en Miami. Como productor de Made in Miami ganó el Latin Grammy 2023 a Mejor Álbum Instrumental.' }, { id: 'milcho', img: 'assets/jurado/milcho.jpg', name: 'Milcho', role: 'Jurado', title: 'Directora · Artista visual', bio: 'Directora de TV y videos musicales, artista visual y fotógrafa salvadoreña criada en Miami. Ha trabajado con Paulina Rubio y su trabajo ha sido nominado a los MTV Latino, Emmy e Imagen Awards, y forma parte de la junta del capítulo de Florida de la Recording Academy y del MOCA Miami.' } ], mentors: [ { id: 'camilo-velandia', img: 'assets/jurado/camilo-velandia.jpg', name: 'Camilo Velandia', role: 'Mentor', title: 'Guitarrista · Productor', bio: 'Guitarrista, productor e ingeniero colombiano radicado en Miami. Ha tocado en más de 45 países y junto a artistas como Jennifer Lopez, Luis Fonsi y Camila Cabello.' } ], jurA: 'El ', jurEm: 'jurado', jurSub: 'Eligen al ganador de Miami junto al público: su voto vale el 70% y los likes del público el 30%.',
+        menEm: 'Mentores', menSub: 'Artistas y coaches que acompañan a los participantes durante el concurso.',
+        tba: 'Por anunciar', jurRole: 'Jurado · Miami', menRole: 'Mentor · Miami',
+        statLabel: 'Perú 2025', statA: 'La primera ', statEm: 'temporada',
+        stat1: 'impresiones', stat2: 'suscriptores', stat3: 'inscritos en la Temporada 2',
+        statTag: 'MÁS QUE UN CONCURSO',
+        preLabel: 'Premios', preA: 'El comienzo de una ', preEm: 'carrera.',
+        p1t: '[MONTO] US$', p1b: 'En efectivo para el ganador.',
+        p2t: 'Tu primer single', p2b: 'Producción profesional de tu canción.',
+        p3t: 'Videoclip oficial', p3b: 'Grabación del video de tu canción.',
+        surA: 'Cuatro ', surEm: 'surcos', surB: ' hacia tu gran estreno.', rules: 'Reglas del concurso',
+        steps: [
+          { a: 'Inscríbete', em: '', body: 'Sube tu canción original y cuéntanos tu historia.' },
+          { a: 'Selección ', em: 'Top 20', body: 'El equipo de Cuéntamelo Cantando escucha cada canción y elige a los 20 clasificados.' },
+          { a: 'Jurado y ', em: 'votación', body: 'Artistas, músicos y profesionales del entretenimiento y el arte escuchan las canciones del Top 20 y eligen a un ganador. Su voto vale el 70% y los likes del público el 30%.' },
+          { a: 'El ', em: 'ganador', body: 'Se anuncia al ganador de la primera temporada Miami.' }
+        ],
+        eqA: 'El ', eqEm: 'equipo', eqTag: 'Equipo',
+        team: [
+          { ini: 'JV', img: 'assets/equipo/jose-val.jpg', name: 'Jose Val', role: 'Productor Ejecutivo' },
+          { ini: 'JP', img: 'assets/equipo/jp-bedoya.jpg', name: 'Juan Pablo Bedoya', role: 'Productor' }
+        ],
+        winLabel: 'Ganador 2025', winRole: 'Ganador de la primera temporada en Perú', estreno: 'ESTRENO', listen: '¡Escúchalo!',
+        platLabel: 'Pulz Music', platDesc: 'Donde la música nueva suena primero. Pulz Music es la plataforma de artistas emergentes que le da vida a Cuéntamelo Cantando.', platCta: 'Conoce a los artistas en Pulz', platA: 'Una ', platEm: 'comunidad', platB: ' para cantautores.',
+        plat: [
+          { title: 'Entre cantautores', body: 'Conecta con otros artistas, comparte tu música y encuentra con quién crear. Aquí nadie empieza solo.' },
+          { title: 'Fans que te impulsan', body: 'Tus fans escuchan tus estrenos antes que nadie y, más que seguirte, te apoyan para que tu música llegue más lejos.' },
+          { title: 'Un escenario con aliados', body: 'Cada año, Cuéntamelo Cantando lleva lo mejor de la comunidad al escenario, junto a marcas que apuestan por la música, la cultura y los artistas que vienen.' }
+        ],
+        allyLabel: 'Aliados', techLabel: 'Tecnología', supLabel: 'Apoyamos',
+        faqA: 'Preguntas ', faqEm: 'frecuentes',
+        faq: [
+          { q: '¿Qué es Cuéntamelo Cantando Miami?', a: 'Es la edición en Florida del concurso para cantautores.' },
+          { q: '¿Cuánto cuesta participar?', a: 'Lo anunciamos al abrir la convocatoria. [CONFIRMAR]' },
+          { q: '¿Qué necesito para inscribirme?', a: 'Crear tu perfil de artista en Pulz Music y elegir tu canción original para CC Miami. Esa canción solo puede estar en Pulz Music hasta el 1 de abril de 2027. Bases completas: [CONFIRMAR].' },
+          { q: '¿Quién puede participar?', a: 'Cualquier cantautor que viva en Florida. Edad mínima: [CONFIRMAR].' },
+          { q: '¿Cómo se elige al ganador?', a: 'El equipo de Cuéntamelo Cantando elige a los 20 clasificados. Luego el jurado vota con un 70% y los likes del público suman el otro 30%.' },
+          { q: '¿Qué gana el ganador?', a: 'Premio en efectivo, producción de su primer single y videoclip oficial. Montos: [CONFIRMAR].' }
+        ],
+        fA: 'La convocatoria ', fEm: 'abre pronto.', fBody: 'Arma tu perfil en Pulz Music y sé de los primeros en participar.',
+        ftTag: 'Una comunidad para cantautores latinoamericanos.',
+        ftPlat: 'Plataforma', ftConcurso: 'Concurso', ftEdiciones: 'Ediciones', ftArtistas: 'Para artistas',
+        ftPriv: 'Privacidad', ftTerms: 'Términos',
+        ftCopy: '© 2026 Cuéntamelo Cantando. Todos los derechos reservados.', ftBy: 'Una producción de Mantra Media Network · Coral Gables, Florida'
+      },
+      en: {
+        nav1: 'Winners', nav2: 'Jury', nav3: 'Prizes', nav4: 'How it works', nav5: 'FAQ', nav6: 'Sponsors', menuLabel: 'Menu', langLabel: 'Language', navCta: 'I want to take part',
+        eyebrow: 'Miami, Florida · Season One',
+        heroSub: 'The contest for singer songwriters',
+        tagA: 'One song. ', tagEm: 'Your big chance.', heroSp: 'Become a sponsor', heroAlt: 'Singer songwriter with a guitar singing on stage', listaLabel: 'I want to take part', listaA: 'Be the first to ', listaEm: 'know.',
+        heroBody: 'Cuéntamelo Cantando is coming to Florida. Choose how you want to take part and get ready for when the call opens.',
+        roleLabel: 'I am interested as', roles: { artist: 'Artist', sponsor: 'Sponsor', fan: 'Fan' },
+        emailLabel: 'Your email', emailPh: 'name@email.com', submit: 'Put me on the list',
+        pulzLead: 'Artists enter through Pulz Music:', pulz1: 'Create your artist profile on Pulz Music.', pulz2: 'Upload your original song.', pulz3: 'Choose that song for Cuéntamelo Cantando Miami.', pulzAuto: 'When the call opens, your song is automatically considered for the contest.', pulzCta: 'Create my Pulz profile', pulzImp: 'Important:', pulzRule: 'the song you choose can only be on Pulz Music, on no other platform, until April 1, 2027.', formNote: 'No spam. Only dates, rules and the moment registration opens.',
+        thanks: 'Done! You are on the list. You will hear from us first.',
+        cardName: 'Your name here', cardRole: 'Artist, Songwriter, Florida', follow: 'Follow',
+        cardTrack: 'Your song', cardTrackMeta: 'Original · Español / English',
+        tags: ['Primary artist', 'Songwriter', 'Qualified'],
+        cardActivity: 'uploaded an original song', chip: 'Miami, Florida · Season 1',
+        ganLabel: 'Peru 2025 · 2026', ganA: 'Our ', ganEm: 'Top 20', t20Label1: 'Season 1 · 2025', t20Label2: 'Season 2 · 2026', t20Alt1: 'Season one Top 20', t20Alt2: 'Season two Top 20', ganador: 'Winner', g1Label: 'Season 1 winner · 2025', g1Role: 'Peru 2025 · Signed artist with Mantra Media Network', g2Label: 'Season 2 winner · 2026', votoAbierto: 'Voting open', g2A: 'To be ', g2Em: 'announced', g2Role: 'Peru 2026', g2Body: 'The jury and the audience are choosing the season two winner. Your vote counts.', vota: 'Vote for your favorite', playVideo: 'Watch video of', verVideo: 'Watch video', enVivo: 'Live', v2Soon: 'The season two winner video goes live once the winner is announced.', voteShort: 'Vote here', sugLabel: 'Seasons Peru 2025 · 2026', sugA: 'Suggested ', sugEm: 'artists', tab1: 'Season 1', tab2: 'Season 2', seeAll: 'See all artists', cantautor: 'Singer songwriter', porElegir: 'To be chosen', t1Label: 'Season one · Peru 2025', t1Em: 'season one', t2Label: 'Season two · Peru 2026', t2Em: 'season two', t2Role: 'Finalist · Peru 2026', finalista: 'Finalist', clasA: 'The 20 ', clasEm: 'qualified',
+        clasNote: 'These spots are still open. One of them could be yours.',
+        slotName: 'Your name here', slotCity: 'Florida',
+        spLabel: 'Strategic partners', spA: 'Sponsors of the ', spEm: 'Miami Season', spDeck: 'Request the sponsor deck', logoSlot: 'Your brand here', spTags: [{ x: 'Change lives through song' }, { x: 'Back local culture and art' }, { x: 'Visibility with purpose' }],
+        spBody: 'Connect your brand with Florida’s new wave of singer songwriters. Every season, hundreds arrive with a song and a dream, and your brand can be the one that opens the door. We build tailored partnerships for brands and agencies.',
+        spBody2: 'Be part of a music community where your brand is the one backing local culture and art.',
+        spCta: 'Become a strategic partner', spShort: 'Brands that back Cuéntamelo Cantando Miami have their own space. Tell us about your company and we will build the partnership with you.', spGo: 'Go to strategic partners',
+        spPoints: [
+          { t: 'Impact you can see', d: 'Your support turns into produced songs, music videos and careers that take off.' },
+          { t: 'A community that remembers you', d: 'Artists and fans who vote, share and follow every season.' },
+          { t: 'Visibility with purpose', d: 'Your brand in content, concerts and social, next to local culture and art.' }
+        ],
+        spFormTitle: 'Let’s talk partnership', spFormSub: 'Pick what applies and we will reach out.',
+        qRubro: 'What industry is your brand in?', qForma: 'How would you like to take part?', qFormaHint: '(choose as many as you like)',
+        rubros: ['Banking and finance', 'Beverages and consumer goods', 'Retail and malls', 'Hospitality and travel', 'Tech and telecom', 'Media and entertainment', 'Health and wellness', 'Other'],
+        formas: ['Title sponsor', 'Prize sponsor', 'Live activations', 'Content and social', 'Product or service', 'Media partner'],
+        fNombre: 'Name', fEmpresa: 'Company', fCorreo: 'Email', fTel: 'Phone (optional)', fMsg: 'Message (optional)', fSend: 'Send request', fOr: 'or email us at',
+        fDone: 'Your email app opened with the request ready. Just hit send. If it did not open, write to hola@mantramn.com.', fanLead: 'Fans join through Pulz Music:', fan1: 'Hear new singer songwriters first.', fan2: 'Follow your favorite artists.', fan3: 'Vote when the season opens.', fanCta: 'Join Pulz as a fan',
+        moreJury: 'More jury members to be announced', moreMentors: 'More mentors to be announced', hoverHint: 'Hover over each photo to learn more.', verMas: 'See more', volver: 'Back', trabajos: 'highlighted works', fuentesNota: 'Information from public sources.', jury: [ { id: 'richard-bravo', img: 'assets/jurado/richard-bravo.jpg', name: 'Richard Bravo', role: 'Jury', title: '3× Latin Grammy · Percussionist and producer', bio: 'Venezuelan percussionist, drummer and producer based in Miami. As a producer of Made in Miami he won the 2023 Latin Grammy for Best Instrumental Album.' }, { id: 'milcho', img: 'assets/jurado/milcho.jpg', name: 'Milcho', role: 'Jury', title: 'Director · Visual artist', bio: 'Salvadoran TV and music video director, visual artist and photographer raised in Miami. She has worked with Paulina Rubio, and her work has been nominated for MTV Latino, Emmy and Imagen Awards, and she serves on the board of the Recording Academy Florida Chapter and MOCA Miami.' } ], mentors: [ { id: 'camilo-velandia', img: 'assets/jurado/camilo-velandia.jpg', name: 'Camilo Velandia', role: 'Mentor', title: 'Guitarist · Producer', bio: 'Colombian guitarist, producer and engineer based in Miami. He has played in more than 45 countries and alongside artists like Jennifer Lopez, Luis Fonsi and Camila Cabello.' } ], jurA: 'The ', jurEm: 'jury', jurSub: 'They choose the Miami winner together with the audience: their vote counts for 70% and audience likes for 30%.',
+        menEm: 'Mentors', menSub: 'Artists and coaches who support the participants during the contest.',
+        tba: 'To be announced', jurRole: 'Jury · Miami', menRole: 'Mentor · Miami',
+        statLabel: 'Peru 2025', statA: 'The first ', statEm: 'season',
+        stat1: 'impressions', stat2: 'subscribers', stat3: 'registered artists in Season 2',
+        statTag: 'MORE THAN A CONTEST',
+        preLabel: 'Prizes', preA: 'The start of a ', preEm: 'career.',
+        p1t: 'US$ [AMOUNT]', p1b: 'In cash for the winner.',
+        p2t: 'Your first single', p2b: 'Professional production of your song.',
+        p3t: 'Official music video', p3b: 'A video shoot for your song.',
+        surA: 'Four ', surEm: 'grooves', surB: ' to your big debut.', rules: 'Contest rules',
+        steps: [
+          { a: 'Sign up', em: '', body: 'Upload your original song and tell us your story.' },
+          { a: 'Top 20 ', em: 'selection', body: 'The Cuéntamelo Cantando team listens to every song and picks the 20 qualified artists.' },
+          { a: 'Jury and ', em: 'voting', body: 'Artists, musicians and entertainment and arts professionals listen to the Top 20 songs and choose a winner. Their vote counts for 70% and audience likes for 30%.' },
+          { a: 'The ', em: 'winner', body: 'The winner of the first Miami season is announced.' }
+        ],
+        eqA: 'The ', eqEm: 'team', eqTag: 'Team',
+        team: [
+          { ini: 'JV', img: 'assets/equipo/jose-val.jpg', name: 'Jose Val', role: 'Executive Producer' },
+          { ini: 'JP', img: 'assets/equipo/jp-bedoya.jpg', name: 'Juan Pablo Bedoya', role: 'Producer' }
+        ],
+        winLabel: '2025 Winner', winRole: 'Winner of the first season in Peru', estreno: 'NEW RELEASE', listen: 'Listen now!',
+        platLabel: 'Pulz Music', platDesc: 'Where new music plays first. Pulz Music is the platform for emerging artists that powers Cuéntamelo Cantando.', platCta: 'Meet the artists on Pulz', platA: 'A ', platEm: 'community', platB: ' for singer songwriters.',
+        plat: [
+          { title: 'Among songwriters', body: 'Connect with other artists, share your music and find people to create with. Nobody starts alone here.' },
+          { title: 'Fans who lift you', body: 'Your fans hear your releases before anyone else and, beyond following you, they back you so your music goes further.' },
+          { title: 'A stage with partners', body: 'Every year, Cuéntamelo Cantando brings the best of the community to the stage, alongside brands that believe in music, culture and the artists on the rise.' }
+        ],
+        allyLabel: 'Partners', techLabel: 'Technology', supLabel: 'We support',
+        faqA: 'Frequently asked ', faqEm: 'questions',
+        faq: [
+          { q: 'What is Cuéntamelo Cantando Miami?', a: 'It is the Florida edition of the contest for singer songwriters.' },
+          { q: 'How much does it cost to enter?', a: 'We will announce it when the call opens. [CONFIRM]' },
+          { q: 'What do I need to sign up?', a: 'Create your artist profile on Pulz Music and choose your original song for CC Miami. That song can only be on Pulz Music until April 1, 2027. Full rules: [CONFIRM].' },
+          { q: 'Who can enter?', a: 'Any singer songwriter living in Florida. Minimum age: [CONFIRM].' },
+          { q: 'How is the winner chosen?', a: 'The Cuéntamelo Cantando team picks the 20 qualified artists. Then the jury vote counts for 70% and audience likes make up the other 30%.' },
+          { q: 'What does the winner get?', a: 'A cash prize, production of a first single and an official music video. Amounts: [CONFIRM].' }
+        ],
+        fA: 'The call ', fEm: 'opens soon.', fBody: 'Build your profile on Pulz Music and be among the first to take part.',
+        ftTag: 'A community for Latin American singer songwriters.',
+        ftPlat: 'Platform', ftConcurso: 'Contest', ftEdiciones: 'Editions', ftArtistas: 'For artists',
+        ftPriv: 'Privacy', ftTerms: 'Terms',
+        ftCopy: '© 2026 Cuéntamelo Cantando. All rights reserved.', ftBy: 'A Mantra Media Network production · Coral Gables, Florida'
+      }
+    };
+  }
+  sendSponsor(d) {
+    const v = (id) => { const el = (typeof document !== 'undefined') ? document.getElementById(id) : null; return el ? el.value.trim() : ''; };
+    const rubro = this.state.rubro === null ? '' : d.rubros[this.state.rubro];
+    const formas = this.state.formas.map((i) => d.formas[i]).join(', ');
+    const empresa = v('sp-empresa');
+    const body = [d.fNombre + ': ' + v('sp-nombre'), d.fEmpresa + ': ' + empresa, d.fCorreo + ': ' + v('sp-correo'), d.fTel + ': ' + v('sp-tel'), d.qRubro + ' ' + rubro, d.qForma + ' ' + formas, '', v('sp-msg')].join('\n');
+    const href = 'mailto:hola@mantramn.com?subject=' + encodeURIComponent('CC Miami · Aliado estratégico · ' + empresa) + '&body=' + encodeURIComponent(body);
+    try { window.location.href = href; } catch (err) {}
+    this.setState({ spSent: true });
+  }
+  openProfile(id) {
+    this._scroll = (typeof window !== 'undefined') ? window.scrollY : 0;
+    this.setState({ profile: id });
+    if (typeof document !== 'undefined') { document.body.style.overflow = 'hidden'; }
+  }
+  closeProfile() {
+    this.setState({ profile: null });
+    if (typeof document !== 'undefined') { document.body.style.overflow = ''; }
+  }
+  profiles() {
+    return {
+      es: {
+        'richard-bravo': {
+          bio: 'Percusionista, baterista y productor nacido en Caracas y radicado en Miami. En su carrera ha tocado y grabado con artistas como Juanes, Shakira, Barbra Streisand, Barry Gibb, Herbie Hancock, Gloria Estefan, Enrique Iglesias y Ricky Martin. Como productor de Made in Miami ganó el Latin Grammy 2023 a Mejor Álbum Instrumental, y en 2020 la revista Modern Drummer lo eligió como el segundo mejor percusionista del mundo.',
+          works: [
+            { t: 'Made in Miami · Camilo Valencia y Richard Bravo', d: 'Productor, batería y percusión. Latin Grammy a Mejor Álbum Instrumental.', y: '2023' },
+            { t: 'Dr. Ed Calle Presents Mamblue · Ed Calle', d: 'Latin Grammy a Mejor Álbum Instrumental.', y: '2015' },
+            { t: 'Todo Pasa · Juan Delgado', d: 'Latin Grammy a Mejor Álbum Cristiano en Español.', y: '2019' },
+            { t: 'Una Vida Pasada · Camilo y Carin León', d: 'Nominación al Latin Grammy a Grabación del Año.', y: '2024' },
+            { t: 'Buena Vida · Diego Torres', d: 'Nominación al Latin Grammy a Álbum del Año.', y: '2016' },
+            { t: 'Guilty Pleasures · Barbra Streisand y Barry Gibb', d: 'Percusión en el álbum.', y: '2005' },
+            { t: 'The Imagine Project · Herbie Hancock', d: 'Percusión en el álbum.', y: '2010' },
+            { t: 'Super Bowl LIV Halftime Show · Shakira', d: 'Elegido por Shakira para su banda en el show de medio tiempo.', y: '2020' },
+            { t: 'Brazil305 · Gloria Estefan', d: 'Percusión en el álbum.', y: '2020' },
+            { t: 'MTV Unplugged · Juanes', d: 'Percusión en el concierto y álbum en vivo.', y: '2012' }
+          ]
+        },
+        'milcho': {
+          bio: 'Directora de televisión y de videos musicales, artista visual y fotógrafa salvadoreña criada en Miami. Su trabajo para televisión se ha visto en MTV, Tr3s, Telemundo, mun2, Utilísima y La Mega. Ha trabajado con Paulina Rubio y, en videos musicales, sobre todo con artistas independientes. Ha sido nominada a los MTV Latino Music Video Awards, los Emmy y los Imagen Awards.',
+          works: [
+            { t: 'Televisión para MTV, Tr3s, Telemundo y mun2', d: 'Dirección de contenido para cadenas nacionales.', y: 'TV' },
+            { t: 'Paulina Rubio', d: 'Trabajo audiovisual con la artista.', y: 'Artista' },
+            { t: 'Zander · Wanna Be Loved', d: 'Dirección y edición del video musical.', y: '2016' },
+            { t: 'Carlina La O · No Voy a Llorar', d: 'Dirección del video musical.', y: 'Video' },
+            { t: 'Carolina La O · El Último Beso', d: 'Dirección del video musical.', y: 'Video' },
+            { t: 'Sarah Packiam · Messed Up', d: 'Dirección del video musical.', y: 'Video' },
+            { t: 'Elsten Torres · Bleeding Hearts Club', d: 'Dirección del video musical.', y: 'Video' },
+            { t: 'Elsten Torres y los Ramblers · Come Out of the Cold', d: 'Dirección del video musical.', y: 'Video' },
+            { t: 'Alejandra Alberti · A punto de arribar', d: 'Dirección del video musical.', y: 'Video' },
+            { t: 'Marlin Limón · Enamórame', d: 'Dirección del video musical.', y: 'Video' }
+          ]
+        },
+        'camilo-velandia': {
+          bio: 'Guitarrista, productor e ingeniero nacido en Bogotá y radicado en Miami. Ha tocado en estadios y arenas de más de 45 países, fue guitarrista de Julio Iglesias durante cerca de una década y ha grabado en cientos de canciones, incluidos álbumes ganadores y nominados al Latin Grammy.',
+          works: [
+            { t: 'Julio Iglesias · Gira mundial 40 aniversario', d: 'Guitarrista por cerca de una década: Carnegie Hall, Tokyo Dome y Royal Albert Hall.', y: 'Gira' },
+            { t: 'Jon Secada', d: 'Guitarrista de gira por Estados Unidos, Sudamérica y Asia.', y: 'Gira' },
+            { t: 'Latin Grammy', d: 'Guitarrista de la banda de la ceremonia durante tres años.', y: 'TV' },
+            { t: 'Diego Torres', d: 'Guitarrista de gira.', y: '2015' },
+            { t: 'Jencarlos Canela', d: 'Gira por Estados Unidos, Canadá y Europa.', y: '2014' },
+            { t: 'Julio Iglesias Jr.', d: 'Director musical y guitarrista.', y: 'Gira' },
+            { t: 'La Voz USA · NBC', d: 'Producción, arreglos y grabación.', y: 'TV' },
+            { t: 'Latin Billboard Music Awards · NBC', d: 'Producción, arreglos y grabación.', y: 'TV' },
+            { t: 'La Gran Oportunidad · Telemundo', d: 'Guitarrista de la banda de la casa en todo el programa.', y: 'TV' },
+            { t: 'Grabaciones con Jennifer Lopez, Luis Fonsi, Sebastián Yatra y Carlos Vives', d: 'Guitarra en álbumes ganadores y nominados al Latin Grammy.', y: 'Estudio' }
+          ]
+        }
+      },
+      en: {
+        'richard-bravo': {
+          bio: 'Percussionist, drummer and producer born in Caracas and based in Miami. He has played and recorded with artists like Juanes, Shakira, Barbra Streisand, Barry Gibb, Herbie Hancock, Gloria Estefan, Enrique Iglesias and Ricky Martin. As a producer of Made in Miami he won the 2023 Latin Grammy for Best Instrumental Album, and in 2020 Modern Drummer named him the second best percussionist in the world.',
+          works: [
+            { t: 'Made in Miami · Camilo Valencia and Richard Bravo', d: 'Producer, drums and percussion. Latin Grammy for Best Instrumental Album.', y: '2023' },
+            { t: 'Dr. Ed Calle Presents Mamblue · Ed Calle', d: 'Latin Grammy for Best Instrumental Album.', y: '2015' },
+            { t: 'Todo Pasa · Juan Delgado', d: 'Latin Grammy for Best Christian Album in Spanish.', y: '2019' },
+            { t: 'Una Vida Pasada · Camilo and Carin León', d: 'Latin Grammy nomination for Record of the Year.', y: '2024' },
+            { t: 'Buena Vida · Diego Torres', d: 'Latin Grammy nomination for Album of the Year.', y: '2016' },
+            { t: 'Guilty Pleasures · Barbra Streisand and Barry Gibb', d: 'Percussion on the album.', y: '2005' },
+            { t: 'The Imagine Project · Herbie Hancock', d: 'Percussion on the album.', y: '2010' },
+            { t: 'Super Bowl LIV Halftime Show · Shakira', d: 'Chosen by Shakira for her band at the halftime show.', y: '2020' },
+            { t: 'Brazil305 · Gloria Estefan', d: 'Percussion on the album.', y: '2020' },
+            { t: 'MTV Unplugged · Juanes', d: 'Percussion on the live concert and album.', y: '2012' }
+          ]
+        },
+        'milcho': {
+          bio: 'Salvadoran TV and music video director, visual artist and photographer raised in Miami. Her television work has aired on MTV, Tr3s, Telemundo, mun2, Utilísima and La Mega. She has worked with Paulina Rubio and, in music videos, mostly with independent artists. She has been nominated for MTV Latino Music Video, Emmy and Imagen Awards.',
+          works: [
+            { t: 'Television for MTV, Tr3s, Telemundo and mun2', d: 'Directing content for national networks.', y: 'TV' },
+            { t: 'Paulina Rubio', d: 'Visual work with the artist.', y: 'Artist' },
+            { t: 'Zander · Wanna Be Loved', d: 'Music video director and editor.', y: '2016' },
+            { t: 'Carlina La O · No Voy a Llorar', d: 'Music video director.', y: 'Video' },
+            { t: 'Carolina La O · El Último Beso', d: 'Music video director.', y: 'Video' },
+            { t: 'Sarah Packiam · Messed Up', d: 'Music video director.', y: 'Video' },
+            { t: 'Elsten Torres · Bleeding Hearts Club', d: 'Music video director.', y: 'Video' },
+            { t: 'Elsten Torres y los Ramblers · Come Out of the Cold', d: 'Music video director.', y: 'Video' },
+            { t: 'Alejandra Alberti · A punto de arribar', d: 'Music video director.', y: 'Video' },
+            { t: 'Marlin Limón · Enamórame', d: 'Music video director.', y: 'Video' }
+          ]
+        },
+        'camilo-velandia': {
+          bio: 'Guitarist, producer and engineer born in Bogotá and based in Miami. He has played stadiums and arenas in more than 45 countries, was Julio Iglesias’s guitarist for about a decade, and has recorded on hundreds of songs, including Latin Grammy winning and nominated albums.',
+          works: [
+            { t: 'Julio Iglesias · 40th anniversary world tour', d: 'Guitarist for about a decade: Carnegie Hall, Tokyo Dome and Royal Albert Hall.', y: 'Tour' },
+            { t: 'Jon Secada', d: 'Touring guitarist across the US, South America and Asia.', y: 'Tour' },
+            { t: 'Latin Grammy', d: 'Guitarist in the ceremony house band for three years.', y: 'TV' },
+            { t: 'Diego Torres', d: 'Touring guitarist.', y: '2015' },
+            { t: 'Jencarlos Canela', d: 'Tour across the US, Canada and Europe.', y: '2014' },
+            { t: 'Julio Iglesias Jr.', d: 'Musical director and guitarist.', y: 'Tour' },
+            { t: 'La Voz USA · NBC', d: 'Production, arranging and recording.', y: 'TV' },
+            { t: 'Latin Billboard Music Awards · NBC', d: 'Production, arranging and recording.', y: 'TV' },
+            { t: 'La Gran Oportunidad · Telemundo', d: 'House band guitarist for the whole show.', y: 'TV' },
+            { t: 'Recordings with Jennifer Lopez, Luis Fonsi, Sebastián Yatra and Carlos Vives', d: 'Guitar on Latin Grammy winning and nominated albums.', y: 'Studio' }
+          ]
+        }
+      }
+    };
+  }
+  renderVals() {
+    const lang = this.state.lang;
+    const d = this.dict()[lang];
+    const pad = (i) => (i < 9 ? '0' : '') + (i + 1);
+    const langBtn = (on) => 'min-width: 44px; min-height: 36px; padding: 0 12px; border: 0; border-radius: 999px; cursor: pointer; font-family: Figtree, sans-serif; font-weight: 700; font-size: 13px; ' + (on ? 'background: rgba(255,255,255,0.14); color: #F4F4F5' : 'background: transparent; color: #A1A1AA');
+    const roles = ['artist', 'fan'].map((id) => {
+      const on = this.state.role === id;
+      return {
+        label: d.roles[id], on: on,
+        pick: () => this.setState({ role: id }),
+        style: 'min-height: 44px; padding: 0 20px; border: 0; border-radius: 999px; cursor: pointer; font-family: Figtree, sans-serif; font-size: 15px; font-weight: 600; ' + (on ? 'background: rgba(255,255,255,0.14); color: #F4F4F5' : 'background: transparent; color: #A1A1AA')
+      };
+    });
+    const tags = d.tags.map((label, i) => ({
+      label: label,
+      style: 'font-size: 15px; font-weight: 500; padding: 9px 16px; border-radius: 12px; ' + (i === 2 ? 'background: rgba(255,189,89,0.22); color: #F5EAD6; border: 1px solid rgba(255,189,89,0.6)' : 'background: rgba(5,5,6,0.6); color: #F4F4F5; border: 1px solid rgba(255,255,255,0.14)')
+    }));
+    const t = Object.assign({}, d, {
+      cardTags: tags,
+      steps: d.steps.map((s, i) => Object.assign({ n: pad(i) }, s)),
+      plat: d.plat.map((f, i) => Object.assign({ n: pad(i) }, f)),
+      spPoints: d.spPoints.map((x, i) => Object.assign({ n: i + 1 }, x))
+    });
+    const slots20 = []; for (let i = 0; i < 20; i++) slots20.push({ n: pad(i) });
+    const slots6 = [1, 2, 3, 4, 5, 6].map((n) => ({ n: n }));
+    const badgeGold = 'font-size: 12px; font-weight: 700; color: #050506; background: #FFBD59; padding: 5px 10px; border-radius: 999px; flex-shrink: 0';
+    const badgeSoft = 'font-size: 12px; font-weight: 600; color: #F5EAD6; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); padding: 5px 10px; border-radius: 999px; flex-shrink: 0';
+    const t1 = [['MC', 'Marcelo Castillo', true], ['AR', 'Ariana Rous'], ['CL', 'Carlos Landó'], ['EC', 'Eberth Colchado'], ['RS', 'Rickysubealapalma']];
+    const top5t1 = t1.map((x, i) => ({ n: i + 1, ini: x[0], name: x[1], label: lang === 'es' ? 'Perú 2025' : 'Peru 2025', tag: x[2] ? d.ganador : d.finalista, badge: x[2] ? badgeGold : badgeSoft }));
+    const top5t2 = [1, 2, 3, 4, 5].map((n) => ({ n: n }));
+    const tabStyle = (on) => 'min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; cursor: pointer; font-family: Figtree, sans-serif; font-size: 15px; font-weight: 600; ' + (on ? 'background: rgba(255,255,255,0.14); color: #F4F4F5' : 'background: transparent; color: #A1A1AA');
+    const season = this.state.season;
+    const seasonTabs = [1, 2].map((n) => ({ label: n === 1 ? d.tab1 : d.tab2, on: season === n, style: tabStyle(season === n), pick: () => this.setState({ season: n }) }));
+    const av = 'width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 16px; ';
+    const avFull = av + 'background: rgba(255,255,255,0.1); color: #F4F4F5';
+    const avGold = av + 'background: rgba(255,189,89,0.14); border: 1.5px solid #FFBD59; color: #FFBD59';
+    const avEmpty = av + 'border: 1px dashed rgba(255,255,255,0.22); color: #8A8A94';
+    const tagBase = 'align-self: flex-start; margin-top: 6px; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; ';
+    const yr = lang === 'es' ? 'Perú' : 'Peru';
+    const yrs = lang === 'es' ? 'Temporada' : 'Season';
+    const softTag = tagBase + 'color: #F5EAD6; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14)';
+    const finTag = tagBase + 'color: #050506; background: #FFBD59';
+    const chip = (on) => 'min-height: 44px; padding: 0 16px; border-radius: 999px; cursor: pointer; font-family: Figtree, sans-serif; font-size: 14px; font-weight: 600; ' + (on ? 'background: #FFBD59; color: #050506; border: 1px solid #FFBD59' : 'background: rgba(255,255,255,0.04); color: #E4E4E7; border: 1px solid rgba(255,255,255,0.16)');
+    const spPoints = d.spPoints.map((x, i) => Object.assign({ n: i + 1 }, x));
+    let prof = null;
+    if (this.state.profile) {
+      const person = d.jury.concat(d.mentors).find((m) => m.id === this.state.profile);
+      const pd = this.profiles()[lang][this.state.profile];
+      const top5 = { 'richard-bravo': [0, 1, 2, 7, 9], 'milcho': [0, 1, 2, 3, 5], 'camilo-velandia': [0, 2, 1, 6, 9] }[this.state.profile] || [0, 1, 2, 3, 4];
+      if (person && pd) prof = Object.assign({}, person, { bio: pd.bio, works: top5.map((k, i) => Object.assign({ n: i + 1 }, pd.works[k])) });
+    }
+    const sugList = [
+      ['CP', 'Carolina del Pozo', 2, 'Top 20', 'https://www.pulzmusic.com/artists/carolina-del-pozo'],
+      ['GX', 'Gardimix', 2, 'Top 20', 'https://www.pulzmusic.com/artists/gardimix'],
+      ['AR', 'Adriel Ruiz', 1, 'Top 20'],
+      ['AR', 'Ariana Rous', 1, 'fin'],
+      ['CL', 'Carlos Landó', 1, 'fin']
+    ].map((x) => ({
+      ini: x[0], name: x[1], aria: x[1],
+      roles: d.cantautor + ' · ' + yr + ' ' + (x[2] === 1 ? '2025' : '2026'),
+      url: x[4] || 'https://www.pulzmusic.com/artists',
+      tag: yrs + ' ' + x[2] + ' · ' + (x[3] === 'fin' ? d.finalista : x[3]),
+      avatar: avFull,
+      badge: x[3] === 'fin' ? finTag : softTag
+    }));
+    return {
+      t: t, roles: roles, slots20: slots20, slots6: slots6, top5t1: top5t1, top5t2: top5t2, sugList: sugList,
+      jury: d.jury.map((m) => Object.assign({}, m, { open: () => this.openProfile(m.id) })),
+      mentors: d.mentors.map((m) => Object.assign({}, m, { open: () => this.openProfile(m.id) })),
+      profOpen: !!prof, prof: prof || {}, closeProfile: () => this.closeProfile(),
+      isEs: lang === 'es', isEn: lang === 'en',
+      esStyle: langBtn(lang === 'es'), enStyle: langBtn(lang === 'en'),
+      setEs: () => this.setState({ lang: 'es' }),
+      setEn: () => this.setState({ lang: 'en' }),
+      v1Playing: this.state.v1, v1Idle: !this.state.v1, playV1: () => this.setState({ v1: true }),
+      isArtist: this.state.role === 'artist', notArtist: this.state.role !== 'artist', isFan: this.state.role === 'fan', isSponsor: this.state.role === 'sponsor',
+      spFormOpen: this.state.spOpen, spClosed: !this.state.spOpen, spSent: this.state.spSent,
+      openSp: () => this.setState({ spOpen: true }),
+      rubros: d.rubros.map((r, i) => ({ label: r, on: this.state.rubro === i, style: chip(this.state.rubro === i), pick: () => this.setState({ rubro: i }) })),
+      formas: d.formas.map((r, i) => { const on = this.state.formas.indexOf(i) >= 0; return { label: r, on: on, style: chip(on), pick: () => this.setState({ formas: on ? this.state.formas.filter((x) => x !== i) : this.state.formas.concat([i]) }) }; }),
+      sendSp: (e) => { if (e && e.preventDefault) e.preventDefault(); this.sendSponsor(d); },
+      menuOpen: this.state.menu, menuClosed: !this.state.menu,
+      toggleMenu: () => this.setState({ menu: !this.state.menu }),
+      closeMenu: () => this.setState({ menu: false }),
+      sent: this.state.sent, notSent: !this.state.sent,
+      submit: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ sent: true }); }
+    };
+  }
+}
+
+  var comp = new Component({});
+  var tpl = document.getElementById('cc-template');
+  var app = document.getElementById('app');
+  var pending = false;
+  function scheduleRender(){ if (pending) return; pending = true; requestAnimationFrame(function(){ pending = false; render(); }); }
+  function lookup(path, scope){
+    path = path.trim();
+    if (path === 'true') return true; if (path === 'false') return false;
+    if (/^-?\d+(\.\d+)?$/.test(path)) return Number(path);
+    var parts = path.split('.'), v = scope;
+    for (var i = 0; i < parts.length; i++){ if (v == null) return undefined; v = v[parts[i]]; }
+    return v;
+  }
+  var WHOLE = /^\s*\{\{([^}]+)\}\}\s*$/;
+  function interp(str, scope){ return str.replace(/\{\{([^}]+)\}\}/g, function(_, p){ var v = lookup(p, scope); return v == null ? '' : String(v); }); }
+  function build(node, scope, out){
+    if (node.nodeType === 3){ out.appendChild(document.createTextNode(interp(node.nodeValue, scope))); return; }
+    if (node.nodeType !== 1) return;
+    var tag = node.tagName.toLowerCase();
+    if (tag === 'sc-for'){
+      var m = WHOLE.exec(node.getAttribute('list') || ''); var list = m ? lookup(m[1], scope) : [];
+      var as = node.getAttribute('as') || 'item';
+      (list || []).forEach(function(item, idx){ var sc = Object.create(scope); sc[as] = item; sc.$index = idx; node.childNodes.forEach(function(c){ build(c, sc, out); }); });
+      return;
+    }
+    if (tag === 'sc-if'){
+      var m2 = WHOLE.exec(node.getAttribute('value') || ''); if (m2 && lookup(m2[1], scope)) node.childNodes.forEach(function(c){ build(c, scope, out); });
+      return;
+    }
+    var el = node.namespaceURI === 'http://www.w3.org/1999/xhtml' ? document.createElement(node.localName) : document.createElementNS(node.namespaceURI, node.localName);
+    for (var i = 0; i < node.attributes.length; i++){
+      var a = node.attributes[i], name = a.name, val = a.value, w = WHOLE.exec(val);
+      if (/^hint-/.test(name)) continue;
+      if (/^on[a-z]+$/i.test(name) && w){ var fn = lookup(w[1], scope); if (typeof fn === 'function') el.addEventListener(name.slice(2).toLowerCase(), fn); continue; }
+      if (w){ var v = lookup(w[1], scope); if (v === false || v == null) { if (/^aria-/.test(name)) el.setAttribute(name, 'false'); continue; } el.setAttribute(name, v === true ? (/^aria-/.test(name) ? 'true' : '') : String(v)); continue; }
+      el.setAttribute(name, val.indexOf('{{') >= 0 ? interp(val, scope) : val);
+    }
+    node.childNodes.forEach(function(c){ build(c, scope, el); });
+    out.appendChild(el);
+  }
+  function render(){
+    var keep = {}; app.querySelectorAll('input[id],textarea[id]').forEach(function(i){ keep[i.id] = i.value; });
+    var focusId = document.activeElement && document.activeElement.id;
+    var vals = comp.renderVals(); var frag = document.createDocumentFragment();
+    tpl.content.childNodes.forEach(function(c){ build(c, vals, frag); });
+    app.replaceChildren(frag);
+    Object.keys(keep).forEach(function(id){ var i = document.getElementById(id); if (i) i.value = keep[id]; });
+    if (focusId){ var f = document.getElementById(focusId); if (f) f.focus(); }
+    document.documentElement.lang = comp.state.lang || 'es';
+  }
+  render();
+})();
+</script>
+
+</body>
+</html>
