@@ -144,6 +144,14 @@ footer .ub{display:inline-flex;align-items:center;position:relative;margin-top:1
 .mr{display:grid;grid-template-columns:auto auto;align-items:center;gap:10px 18px}.shb{grid-column:1;justify-self:start;display:grid;place-items:center;width:24px;height:24px;padding:0;background:none;border:1px solid #6E918D;border-radius:50%;color:#fff;cursor:pointer;position:relative}.shb svg{width:13px;height:13px;margin-left:-1px}.shb::after{content:"";position:absolute;inset:-7px -11px -13px}.shb:hover{background:rgba(255,255,255,.12)}
 @media(max-width:860px){.mr{grid-template-columns:auto;justify-items:end;gap:12px}.shb{justify-self:end}}
 
+/* front page: title of the figures */
+.fh{width:calc(100% - 56px);max-width:1184px;margin:0 auto 16px;display:flex;align-items:baseline;justify-content:space-between;gap:4px 24px;flex-wrap:wrap}.fh h2{font-size:28px;line-height:1.15}.fh p{font-size:15px;color:var(--mut)}.figs:has(.fh){margin-top:38px;color:var(--ink)}.figs .wrap{color:#fff}
+@media(max-width:600px){.fh{width:calc(100% - 32px);margin-bottom:14px;padding-inline:4px}.fh h2{font-size:23px}.figs:has(.fh){margin-top:32px}}
+/* front page: rotating sign. All titles share one cell, so the height never changes */
+.signbox{position:sticky;top:var(--st,66px);z-index:40;margin-top:26px;pointer-events:none}.sign{position:relative;width:calc(100% - 56px);max-width:1184px;margin:0 auto;pointer-events:auto}html:has(.sign){scroll-padding-top:130px}.sign ul{list-style:none;margin:0;padding:0;display:grid;perspective:700px}.sign li{grid-area:1/1;display:grid;place-items:center;visibility:hidden;backface-visibility:hidden}.sign li.on{visibility:visible}
+@media(prefers-reduced-motion:no-preference){.sign li.in{animation:signin .45s .2s cubic-bezier(.2,.8,.3,1) both}.sign li.out{animation:signout .22s ease-in both}@keyframes signin{from{visibility:visible;opacity:0;transform:rotateX(-90deg)}to{opacity:1;transform:none}}@keyframes signout{from{visibility:visible;opacity:1;transform:none}to{visibility:hidden;opacity:0;transform:rotateX(90deg)}}}
+.oncat .signbox{display:none}@media(max-width:600px){.signbox{margin-top:20px}.sign{width:calc(100% - 32px)}}
+
 :root{--deep:#1D1D1F;--blue:#1D1D1F;--sky:#1D1D1F;--link:#2F6663;--sand:#F1EDE6;--pale:#F1EDE6;--mist:#FAF8F4;--ink:#1D1D1F;--mut:#65615B;--hair:#E8E3DA;--head:Inter,system-ui,Arial,sans-serif;--text:Inter,system-ui,sans-serif}
 /* One rule: off-white page, pure white cards lifted by a soft shadow, near-black ink. Soft beige only for sign up, notes and footer; the logo green only for small text.  */
 body{background:#FAF8F4;font-family:Inter,system-ui,Arial,sans-serif}h1,h2,h3{font-stretch:normal}
@@ -261,3 +269,19 @@ footer.site{background:var(--sand);color:var(--mut)}footer.site .wm,footer .lega
 @media(max-width:600px){:lang(es) .mh .wm{font-size:38px}}
 @media(max-width:374px){:lang(es) .mh .wm{font-size:35px}}
 @media(max-width:345px){:lang(es) .mh .wm{font-size:29px}}
+/* Rotating sign: an old printed advertisement. Cream paper, double brown frame, the poster letter of the newspaper clippings */
+.sign{display:grid;grid-template-columns:auto minmax(0,1fr) 34px;align-items:center;gap:0 26px;padding:7px 12px 7px 24px;background:#FBF6EA;color:var(--ink);border:3px double rgba(94,55,23,.62);border-radius:6px;box-shadow:inset 0 0 26px rgba(94,55,23,.13),var(--sh);font-family:"Abril Fatface",Georgia,serif}
+.sign p{font-size:19px;line-height:1.1;color:#5E3717;padding-right:22px;border-right:1px solid rgba(94,55,23,.45)}.sign li{font-size:20px;line-height:1.15;text-align:center;text-wrap:balance}.sign a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.16em}
+.sign button{position:relative;width:26px;height:26px;padding:0;justify-self:end;border:1px solid rgba(94,55,23,.5);border-radius:50%;background:none;cursor:pointer}.sign button::before{content:"";position:absolute;inset:8px;border:solid #5E3717;border-width:0 3px}.sign button[aria-pressed=true]::before{inset:7px 6px 7px 9px;border:0;background:#5E3717;clip-path:polygon(0 0,100% 50%,0 100%)}.sign button::after{content:"";position:absolute;inset:-9px}
+.signbox{margin-top:20px}.signbox+.wrap .lead{margin-top:18px}
+@media(max-width:860px){.sign{display:block;padding:8px 12px 9px;text-align:center}.sign p{display:flex;align-items:center;gap:12px;font-size:14.5px;border:0;padding:0 34px;margin-bottom:5px}.sign p::before,.sign p::after{content:"";flex:1;height:3px;border:solid rgba(94,55,23,.5);border-width:1px 0}.sign li{font-size:18.5px;min-height:2.3em}.sign button{position:absolute;right:6px;top:6px;width:22px;height:22px}.sign button::before{inset:6px}.sign button[aria-pressed=true]::before{inset:5px 4px 5px 7px}}
+@media(min-width:601px) and (max-width:860px){.sign li{min-height:0}}
+@media(max-width:600px){.signbox{margin-top:14px}.signbox+.wrap .lead{margin-top:14px}}
+/* The sign while the reader scrolls: thinner, and the page shows through, blurred */
+.sign.thin{padding-block:4px;background:rgba(253,248,236,.74);-webkit-backdrop-filter:blur(14px) saturate(150%) contrast(.5) brightness(1.5);backdrop-filter:blur(14px) saturate(150%) contrast(.5) brightness(1.5);box-shadow:0 8px 24px rgba(60,45,20,.13)}.sign.thin p{font-size:17px}.sign.thin li{font-size:17.5px}.sign.thin button{width:22px;height:22px}.sign.thin button::before{inset:6px}.sign.thin button[aria-pressed=true]::before{inset:5px 4px 5px 7px}
+@media(max-width:860px){.sign.thin{padding:4px 8px 5px}.sign.thin p{font-size:12.5px;margin-bottom:1px}.sign.thin li{font-size:14.5px;min-height:0;white-space:nowrap}.sign.thin button{width:18px;height:18px;top:3px;right:5px}.sign.thin button::before{inset:4.5px;border-width:0 2px}.sign.thin button[aria-pressed=true]::before{inset:4px 3px 4px 6px}}
+@media(max-width:350px){.sign.thin li{font-size:12.5px}}
+@media(prefers-reduced-transparency:reduce){.sign.thin{background:#FBF6EA}}
+/* Thin line under the title: "de la música" / "from the music world" */
+.wt{display:block}.wt b{display:block;line-height:.95}.wt small{display:block;font:300 20px/1.1 Jost,Futura,sans-serif;letter-spacing:.045em;margin:5px 0 0 3px;white-space:nowrap;color:var(--ink)}footer .wt small{font-size:15px;margin-top:3px}
+@media(max-width:600px){.wt small{font-size:16px;margin:4px 0 0 2px}}@media(max-width:345px){.wt small{font-size:14px}}
