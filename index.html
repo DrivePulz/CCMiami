@@ -12,9 +12,9 @@ body{margin:0;background:#050506}
 a{color:#448F8A}a:hover{color:#5AA9A3}
 .newsdot{position:relative;width:52px;height:52px;flex-shrink:0;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;background:linear-gradient(rgba(252,249,242,.68),rgba(252,249,242,.68)),url(assets/news-papers.jpg) 50% 50%/cover #FBF8F1;box-shadow:inset 0 0 10px 2px rgba(168,114,64,.75),0 8px 20px rgba(0,0,0,.4);transition:transform .2s}
 .newsdot:hover{transform:scale(1.05)}
-.newsdot b{font:700 16px/1 Jost,Futura,sans-serif;letter-spacing:.02em;color:#1D1D1F}
+.newsdot{font-size:16px}.newsdot b{font:700 1em/1 Jost,Futura,sans-serif;letter-spacing:0;color:#1D1D1F}
 @supports (paint-order:stroke fill) and (-webkit-text-stroke:1px #000){.newsdot b{color:#fff;-webkit-text-stroke:.15em #1D1D1F;paint-order:stroke fill}}
-@media (max-width:430px){.topbar{gap:4px!important}.topbar>div:first-child{gap:8px!important}.topbar>div:first-child>a{width:72px!important;height:72px!important}.topright{gap:6px!important}.newsdot{width:48px;height:48px}.newsdot b{font-size:15px}}
+@media (max-width:430px){.topbar{gap:4px!important}.topbar>div:first-child{gap:8px!important}.topbar>div:first-child>a{width:72px!important;height:72px!important}.topright{gap:6px!important}.newsdot{width:48px;height:48px}.newsdot{font-size:15px}}
 @media (max-width:374px){.topbar>div:first-child>a{width:60px!important;height:60px!important}}
 .navlink:hover{background:rgba(255,255,255,0.1)}
 .btn-mint:hover{background:#5AA9A3}
@@ -98,7 +98,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #44
 </sc-if>
 </div>
 <div class="topright" style="display: flex; align-items: center; gap: 10px">
-<a class="newsdot" href="{{t.newsUrl}}" aria-label="CC News"><b>News</b></a>
+<a class="newsdot" href="{{t.newsUrl}}" aria-label="CC News"><b style="font-size: {{t.newsSize}}">{{t.nav7}}</b></a>
 <div style="display: flex; align-items: center; gap: 0; padding: 4px 6px; border-radius: 999px; background: rgba(28,28,33,0.78); backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.14)">
 <a href="https://www.instagram.com/cuentamelocantando/" target="_blank" rel="noopener" aria-label="Instagram" style="width: 40px; height: 40px; border-radius: 999px; display: flex; align-items: center; justify-content: center"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#F4F4F5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.8" fill="#F4F4F5"></circle></svg></a>
 <a href="https://www.youtube.com/@cuentamelocantando" target="_blank" rel="noopener" aria-label="YouTube" style="width: 40px; height: 40px; border-radius: 999px; display: flex; align-items: center; justify-content: center"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#F4F4F5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4"></rect><path d="M10 9.2v5.6l4.8-2.8z"></path></svg></a>
@@ -563,7 +563,7 @@ class Component extends DCLogic {
   dict() {
     return {
       es: {
-        nav1: 'Ganadores', nav2: 'Jurado', nav3: 'Premios', nav4: 'Cómo funciona', nav5: 'Preguntas frecuentes', nav6: 'Auspiciadores', nav7: 'Noticias', newsUrl: '/news/', menuLabel: 'Menú', langLabel: 'Idioma', navCta: 'Quiero participar',
+        nav1: 'Ganadores', nav2: 'Jurado', nav3: 'Premios', nav4: 'Cómo funciona', nav5: 'Preguntas frecuentes', nav6: 'Auspiciadores', nav7: 'Noticias', newsSize: '.69em', newsUrl: '/news/', menuLabel: 'Menú', langLabel: 'Idioma', navCta: 'Quiero participar',
         eyebrow: 'Miami, Florida · Primera Temporada',
         heroSub: 'El concurso para cantautores',
         tagA: 'Una canción. ', tagEm: 'Tu gran oportunidad.', heroSp: 'Quiero ser auspiciador', heroAlt: 'Cantautor con guitarra cantando en el escenario', listaLabel: 'Quiero participar', listaA: 'Sé el primero en ', listaEm: 'enterarte.',
@@ -640,7 +640,7 @@ class Component extends DCLogic {
         ftCopy: '© 2026 Cuéntamelo Cantando. Todos los derechos reservados.', ftBy: 'Una producción de Mantra Media Network · Coral Gables, Florida'
       },
       en: {
-        nav1: 'Winners', nav2: 'Jury', nav3: 'Prizes', nav4: 'How it works', nav5: 'FAQ', nav6: 'Sponsors', nav7: 'News', newsUrl: '/en/news/', menuLabel: 'Menu', langLabel: 'Language', navCta: 'I want to take part',
+        nav1: 'Winners', nav2: 'Jury', nav3: 'Prizes', nav4: 'How it works', nav5: 'FAQ', nav6: 'Sponsors', nav7: 'News', newsSize: '1em', newsUrl: '/en/news/', menuLabel: 'Menu', langLabel: 'Language', navCta: 'I want to take part',
         eyebrow: 'Miami, Florida · Season One',
         heroSub: 'The contest for singer songwriters',
         tagA: 'One song. ', tagEm: 'Your big chance.', heroSp: 'Become a sponsor', heroAlt: 'Singer songwriter with a guitar singing on stage', listaLabel: 'I want to take part', listaA: 'Be the first to ', listaEm: 'know.',

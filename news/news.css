@@ -257,3 +257,7 @@ footer.site{background:var(--sand);color:var(--mut)}footer.site .wm,footer .lega
 .sec .cats a{text-shadow:0 0 6px rgba(255,255,255,.75),0 0 14px rgba(255,255,255,.6)}
 .sec .cats a:hover,.sec .cats a.on:hover{background:rgba(255,255,255,.6)}
 @media(prefers-reduced-transparency:reduce){.sec .wrap{background:#fff}}
+/* "Noticias" is longer than "News": smaller on phones so it does not reach EN | ES */
+@media(max-width:600px){:lang(es) .mh .wm{font-size:38px}}
+@media(max-width:374px){:lang(es) .mh .wm{font-size:35px}}
+@media(max-width:345px){:lang(es) .mh .wm{font-size:29px}}
